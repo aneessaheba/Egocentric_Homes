@@ -25,3 +25,7 @@ Usage:
   python pipeline/annotate_batch.py                       # every clip in assets/videos
   python pipeline/annotate_batch.py --extra DataVedios    # also clips found only there
   python pipeline/annotate_batch.py --skip "Making tea"   # leave a clip out
+
+## `frame_count(path: Path) -> int`
+
+_No docstring; see source for behaviour._
