@@ -33,3 +33,7 @@ _No docstring; see source for behaviour._
 ## `load_hand_json(clip: str)`
 
 _No docstring; see source for behaviour._
+
+## `hand_done(clip: str) -> bool`
+
+True when the hand pose JSON exists in the current schema.
