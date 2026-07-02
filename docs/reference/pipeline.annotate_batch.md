@@ -29,3 +29,7 @@ Usage:
 ## `frame_count(path: Path) -> int`
 
 _No docstring; see source for behaviour._
+
+## `load_hand_json(clip: str)`
+
+_No docstring; see source for behaviour._
