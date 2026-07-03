@@ -45,3 +45,7 @@ _No docstring; see source for behaviour._
 ## `run(clips, status)`
 
 _No docstring; see source for behaviour._
+
+## `save_status(status)`
+
+_No docstring; see source for behaviour._
