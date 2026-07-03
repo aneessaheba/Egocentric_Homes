@@ -37,3 +37,7 @@ _No docstring; see source for behaviour._
 ## `hand_done(clip: str) -> bool`
 
 True when the hand pose JSON exists in the current schema.
+
+## `layer_done(clip: str, key: str) -> bool`
+
+_No docstring; see source for behaviour._
