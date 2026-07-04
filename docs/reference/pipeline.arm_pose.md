@@ -1,0 +1,38 @@
+# `pipeline.arm_pose`
+
+Source: [`pipeline/arm_pose.py`](../../pipeline/arm_pose.py)
+
+arm_pose.py
+───────────
+Combined hand + arm tracking for egocentric (head-mounted) video.
+
+  • Hand skeleton  — delegated to hand_pose.py's HandLandmarker (no second
+                      detector instance; avoids running HandLandmarker twice)
+  • YOLOv8 pose    — wrist → elbow arm segment (red = left, blue = right)
+
+Stability features:
+  • EMA smoothing            — exponential moving average on YOLO keypoint positions
+  • Temporal buffer          — holds last known position for up to HOLD_FRAMES frames
+                               when a keypoint disappears, preventing flickering
+
+YOLO keypoints used (COCO format):
+  7  = left  elbow
+  8  = right elbow
+  9  = left  wrist
+  10 = right wrist
+
+Usage:
+  Test (saves 5 sample frames):
+    python pipeline/arm_pose.py --test
+
+  From pre-extracted frames:
+    python pipeline/arm_pose.py --frames "assets/processed/frames/Cutting Banana"
+
+  From video:
+    python pipeline/arm_pose.py assets/videos/WashingCup.mp4
+
+  From video + save output video:
+    python pipeline/arm_pose.py assets/videos/WashingCup.mp4 --output-video
+
+  Batch (all .mp4 files in a folder):
+    python pipeline/arm_pose.py --batch assets/videos/
