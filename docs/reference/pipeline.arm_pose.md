@@ -52,3 +52,7 @@ _No docstring; see source for behaviour._
 ### `KeypointSmoother.last(self, key)`
 
 Return the last smoothed position for `key`, or None.
+
+## `load_yolo()`
+
+_No docstring; see source for behaviour._
