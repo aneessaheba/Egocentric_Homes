@@ -40,3 +40,7 @@ Usage:
 ## class `KeypointSmoother`
 
 EMA smoothing + temporal buffer for stable keypoint tracking.
+
+### `KeypointSmoother.__init__(self, alpha=EMA_ALPHA, hold_frames=HOLD_FRAMES)`
+
+_No docstring; see source for behaviour._
