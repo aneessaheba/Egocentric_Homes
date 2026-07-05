@@ -36,3 +36,7 @@ Usage:
 
   Batch (all .mp4 files in a folder):
     python pipeline/arm_pose.py --batch assets/videos/
+
+## class `KeypointSmoother`
+
+EMA smoothing + temporal buffer for stable keypoint tracking.
