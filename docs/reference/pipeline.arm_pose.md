@@ -56,3 +56,7 @@ Return the last smoothed position for `key`, or None.
 ## `load_yolo()`
 
 _No docstring; see source for behaviour._
+
+## `is_valid_kp(pt)`
+
+_No docstring; see source for behaviour._
