@@ -60,3 +60,7 @@ _No docstring; see source for behaviour._
 ## `is_valid_kp(pt)`
 
 _No docstring; see source for behaviour._
+
+## `draw_arm_dot(img, pt, color)`
+
+_No docstring; see source for behaviour._
