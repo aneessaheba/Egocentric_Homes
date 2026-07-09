@@ -64,3 +64,15 @@ _No docstring; see source for behaviour._
 ## `draw_arm_dot(img, pt, color)`
 
 _No docstring; see source for behaviour._
+
+## `extract_arm_candidates(yolo_results)`
+
+Return YOLO's two (wrist, elbow) keypoint pairs, unlabeled.
+
+YOLO's own left/right assignment is not used here — for this top-down
+egocentric view it flips between the person's actual left and right arm
+from frame to frame, which is the main cause of the arm lines jumping
+around. Side identity is resolved later in assign_arm_sides().
+
+Keypoints below CONF_THRESHOLD are treated as not detected (None) so
+low-confidence noise doesn't get fed into the smoother.
