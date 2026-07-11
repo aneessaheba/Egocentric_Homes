@@ -76,3 +76,12 @@ around. Side identity is resolved later in assign_arm_sides().
 
 Keypoints below CONF_THRESHOLD are treated as not detected (None) so
 low-confidence noise doesn't get fed into the smoother.
+
+## `assign_arm_sides(candidates, mp_anchors, smoother)`
+
+Match YOLO's two unlabeled (wrist, elbow) candidates to left/right identity.
+
+Identity is inferred from wrist proximity to a trusted anchor:
+MediaPipe's hand-landmark wrist (consistent left/right across frames),
+falling back to the smoother's last known wrist position, and finally
+to raw x-position (left hand appears on the left side of the frame).
