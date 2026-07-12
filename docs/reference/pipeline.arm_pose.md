@@ -85,3 +85,7 @@ Identity is inferred from wrist proximity to a trusted anchor:
 MediaPipe's hand-landmark wrist (consistent left/right across frames),
 falling back to the smoother's last known wrist position, and finally
 to raw x-position (left hand appears on the left side of the frame).
+
+## `draw_arm_segments(img, arm_kps)`
+
+_No docstring; see source for behaviour._
