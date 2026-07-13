@@ -89,3 +89,7 @@ to raw x-position (left hand appears on the left side of the frame).
 ## `draw_arm_segments(img, arm_kps)`
 
 _No docstring; see source for behaviour._
+
+## `process_frame(mp_detector, yolo_model, smoother, frame, width, height)`
+
+_No docstring; see source for behaviour._
