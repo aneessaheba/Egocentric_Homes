@@ -101,3 +101,10 @@ _No docstring; see source for behaviour._
 ## `process_frames_folder(frames_dir: str, fps: float=29.97)`
 
 _No docstring; see source for behaviour._
+
+## `process_video(video_path: str, output_video: bool=False, save_frames: bool=True)`
+
+Track arms through a video.
+
+save_frames=False skips the per-frame 4K preview PNGs (about 9 MB each),
+which are debug output only. The dataset outputs are written either way.
