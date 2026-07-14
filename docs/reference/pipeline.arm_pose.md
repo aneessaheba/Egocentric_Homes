@@ -93,3 +93,7 @@ _No docstring; see source for behaviour._
 ## `process_frame(mp_detector, yolo_model, smoother, frame, width, height)`
 
 _No docstring; see source for behaviour._
+
+## `run_test()`
+
+_No docstring; see source for behaviour._
