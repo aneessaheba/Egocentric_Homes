@@ -97,3 +97,7 @@ _No docstring; see source for behaviour._
 ## `run_test()`
 
 _No docstring; see source for behaviour._
+
+## `process_frames_folder(frames_dir: str, fps: float=29.97)`
+
+_No docstring; see source for behaviour._
