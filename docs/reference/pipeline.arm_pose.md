@@ -108,3 +108,7 @@ Track arms through a video.
 
 save_frames=False skips the per-frame 4K preview PNGs (about 9 MB each),
 which are debug output only. The dataset outputs are written either way.
+
+## `_save_json(clip_name, total_frames, fps, width, height, frames_data)`
+
+_No docstring; see source for behaviour._
