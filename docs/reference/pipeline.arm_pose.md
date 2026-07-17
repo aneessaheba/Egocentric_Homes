@@ -112,3 +112,7 @@ which are debug output only. The dataset outputs are written either way.
 ## `_save_json(clip_name, total_frames, fps, width, height, frames_data)`
 
 _No docstring; see source for behaviour._
+
+## `_print_summary(clip_name, total_frames, elapsed, annotated_dir)`
+
+_No docstring; see source for behaviour._
