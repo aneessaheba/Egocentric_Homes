@@ -116,3 +116,7 @@ _No docstring; see source for behaviour._
 ## `_print_summary(clip_name, total_frames, elapsed, annotated_dir)`
 
 _No docstring; see source for behaviour._
+
+## `process_batch(folder: str, output_video: bool=False)`
+
+Process all .mp4 files in a folder, skipping already-processed clips.
