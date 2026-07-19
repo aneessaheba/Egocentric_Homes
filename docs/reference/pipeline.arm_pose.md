@@ -120,3 +120,7 @@ _No docstring; see source for behaviour._
 ## `process_batch(folder: str, output_video: bool=False)`
 
 Process all .mp4 files in a folder, skipping already-processed clips.
+
+## `_stitch_video(annotated_dir, clip_name, fps, width, height)`
+
+_No docstring; see source for behaviour._
