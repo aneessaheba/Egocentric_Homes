@@ -23,3 +23,21 @@ Returns:
 --------
 Tuple[float, float]
     (left_arm_length, right_arm_length) in meters
+
+## `calculate_arm_length(wrist: np.ndarray, hand: np.ndarray, depth_map: Optional[np.ndarray]=None) -> float`
+
+Calculate the 3D Euclidean distance between wrist and hand.
+
+Parameters:
+-----------
+wrist : np.ndarray
+    3D coordinates of the wrist [x, y, z]
+hand : np.ndarray
+    3D coordinates of the hand center [x, y, z]
+depth_map : np.ndarray, optional
+    Depth map for 3D distance calculation
+
+Returns:
+--------
+float
+    Arm length in meters
