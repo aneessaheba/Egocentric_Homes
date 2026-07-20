@@ -41,3 +41,23 @@ Returns:
 --------
 float
     Arm length in meters
+
+## `check_arm_visibility(left_hand_mask: np.ndarray, right_hand_mask: np.ndarray, image: np.ndarray, threshold: float=0.5) -> Tuple[bool, bool]`
+
+Check if arms are visible in the image based on hand mask continuity.
+
+Parameters:
+-----------
+left_hand_mask : np.ndarray
+    Binary mask for left hand
+right_hand_mask : np.ndarray
+    Binary mask for right hand
+image : np.ndarray
+    RGB image
+threshold : float
+    Threshold for visibility check (0-1)
+
+Returns:
+--------
+Tuple[bool, bool]
+    (left_arm_visible, right_arm_visible)
