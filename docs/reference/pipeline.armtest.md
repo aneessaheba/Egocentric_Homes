@@ -61,3 +61,21 @@ Returns:
 --------
 Tuple[bool, bool]
     (left_arm_visible, right_arm_visible)
+
+## `check_hand_continuity(hand_mask: np.ndarray, image: np.ndarray, threshold: float=0.5) -> bool`
+
+Check if there is continuous hand mask from wrist to hand region.
+
+Parameters:
+-----------
+hand_mask : np.ndarray
+    Binary mask for hand
+image : np.ndarray
+    RGB image
+threshold : float
+    Threshold for continuity check
+
+Returns:
+--------
+bool
+    True if arm is considered visible
