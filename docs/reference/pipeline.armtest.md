@@ -97,3 +97,29 @@ Returns:
 --------
 float
     Angle in degrees (0-180)
+
+## `analyze_arm_posture(left_arm_length: float, right_arm_length: float, left_arm_angle: float, right_arm_angle: float, left_hand: np.ndarray, right_hand: np.ndarray, image_center: Tuple[int, int]) -> dict`
+
+Analyze the overall posture of both arms.
+
+Parameters:
+-----------
+left_arm_length : float
+    Length of left arm in meters
+right_arm_length : float
+    Length of right arm in meters
+left_arm_angle : float
+    Angle of left arm at elbow
+right_arm_angle : float
+    Angle of right arm at elbow
+left_hand : np.ndarray
+    3D coordinates of left hand
+right_hand : np.ndarray
+    3D coordinates of right hand
+image_center : Tuple[int, int]
+    Center of the image [width, height]
+
+Returns:
+--------
+dict
+    Dictionary containing arm posture analysis
