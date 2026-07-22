@@ -79,3 +79,21 @@ Returns:
 --------
 bool
     True if arm is considered visible
+
+## `estimate_arm_angle(shoulder: np.ndarray, elbow: np.ndarray, wrist: np.ndarray) -> float`
+
+Estimate the angle of the arm at the elbow (shoulder-elbow-wrist).
+
+Parameters:
+-----------
+shoulder : np.ndarray
+    3D coordinates of the shoulder [x, y, z]
+elbow : np.ndarray
+    3D coordinates of the elbow [x, y, z]
+wrist : np.ndarray
+    3D coordinates of the wrist [x, y, z]
+
+Returns:
+--------
+float
+    Angle in degrees (0-180)
