@@ -9,3 +9,7 @@ Wraps individual stage scripts in a concurrent.futures executor.
 Usage:
   python pipeline/batch_runner.py assets/videos/ --workers 2
   python pipeline/batch_runner.py assets/videos/ --resume
+
+## `collect_clips(videos_dir: Path, resume: bool=False) -> list`
+
+Return sorted list of .mp4 clips to process, skipping done clips if resume.
