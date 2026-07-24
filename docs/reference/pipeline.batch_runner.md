@@ -17,3 +17,7 @@ Return sorted list of .mp4 clips to process, skipping done clips if resume.
 ## `process_clip(clip: Path) -> tuple`
 
 Process a single clip; return (name, success, message).
+
+## `run_batch(videos_dir: Path, workers: int=MAX_WORKERS, resume: bool=False, batch_size: int=BATCH_SIZE)`
+
+Process all clips in *videos_dir* using *workers* parallel processes.
