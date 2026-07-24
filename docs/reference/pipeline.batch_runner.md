@@ -13,3 +13,7 @@ Usage:
 ## `collect_clips(videos_dir: Path, resume: bool=False) -> list`
 
 Return sorted list of .mp4 clips to process, skipping done clips if resume.
+
+## `process_clip(clip: Path) -> tuple`
+
+Process a single clip; return (name, success, message).
