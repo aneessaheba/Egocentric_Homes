@@ -20,3 +20,7 @@ Resumable: a clip's outputs are skipped when they already exist.
 Usage:
   python pipeline/build_release.py
   python pipeline/build_release.py --only WashingCup --out release/test
+
+## `find_video(name)`
+
+_No docstring; see source for behaviour._
