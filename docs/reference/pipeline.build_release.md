@@ -32,3 +32,7 @@ _No docstring; see source for behaviour._
 ## `_small_depth(path)`
 
 _No docstring; see source for behaviour._
+
+## `pack_depth(src_dir, dst, pool)`
+
+_No docstring; see source for behaviour._
