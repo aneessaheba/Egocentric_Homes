@@ -28,3 +28,7 @@ _No docstring; see source for behaviour._
 ## `encode_video(src, dst)`
 
 _No docstring; see source for behaviour._
+
+## `_small_depth(path)`
+
+_No docstring; see source for behaviour._
