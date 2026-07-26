@@ -24,3 +24,7 @@ Usage:
 ## `find_video(name)`
 
 _No docstring; see source for behaviour._
+
+## `encode_video(src, dst)`
+
+_No docstring; see source for behaviour._
