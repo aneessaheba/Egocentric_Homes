@@ -36,3 +36,7 @@ _No docstring; see source for behaviour._
 ## `pack_depth(src_dir, dst, pool)`
 
 _No docstring; see source for behaviour._
+
+## `pack_masks(src_dir, dst)`
+
+_No docstring; see source for behaviour._
