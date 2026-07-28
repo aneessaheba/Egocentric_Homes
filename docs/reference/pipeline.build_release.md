@@ -40,3 +40,7 @@ _No docstring; see source for behaviour._
 ## `pack_masks(src_dir, dst)`
 
 _No docstring; see source for behaviour._
+
+## `write_annotation(name, clip_id, activity, dst)`
+
+Rewrite the pipeline's JSON for release. Returns the clip's counts.
