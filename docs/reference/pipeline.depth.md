@@ -1,0 +1,38 @@
+# `pipeline.depth`
+
+Source: [`pipeline/depth.py`](../../pipeline/depth.py)
+
+depth.py
+────────
+Per-frame metric depth estimation for egocentric household activity videos,
+using Depth-Anything-V2-Metric-Indoor-Small (Hypersim fine-tune) via
+Hugging Face `transformers`.
+
+This is the metric-depth variant, not the plain relative-depth model — it
+outputs real depth in meters (fine-tuned on indoor scenes), so the dataset's
+public "Avg Depth (m)" stat is an actual measured quantity rather than an
+unscaled relative value.
+
+Inference runs on a downscaled copy of each frame (fixed width, aspect
+ratio preserved) for speed, then the predicted depth map is resized back up
+to the frame's native resolution before saving — this is the standard
+upsample-back-to-input-res convention used by every published monocular
+depth pipeline; it does not add real sub-pixel precision, just makes the
+depth map directly pixel-aligned with the RGB frame (and with segmentation
+masks from segmentation.py) for downstream lookups.
+
+Saved as 16-bit grayscale PNGs, depth in millimeters (matches the project's
+already-public "16-bit / PNG" depth format claim): meters = pixel_value / 1000.
+
+No colorized preview is written here — at native 4K resolution a per-frame
+preview cost ~3.5GB/clip for a debug visualization that isn't referenced
+anywhere in the schema. Use depth_preview.py to spot-check a clip on demand
+instead of paying that cost permanently for every frame of every clip.
+
+Outputs:
+  • 16-bit depth PNG per frame    →  assets/processed/depth/<clip_name>/
+  • updated hand pose JSON         →  assets/processed/hand_pose/<clip_name>.json
+    ("depth" block added to every frame entry)
+
+Usage:
+  python pipeline/depth.py assets/videos/WashingCup.mp4
