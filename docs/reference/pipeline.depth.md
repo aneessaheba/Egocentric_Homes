@@ -36,3 +36,7 @@ Outputs:
 
 Usage:
   python pipeline/depth.py assets/videos/WashingCup.mp4
+
+## `load_depth_model()`
+
+_No docstring; see source for behaviour._
