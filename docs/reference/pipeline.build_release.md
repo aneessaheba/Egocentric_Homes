@@ -44,3 +44,7 @@ _No docstring; see source for behaviour._
 ## `write_annotation(name, clip_id, activity, dst)`
 
 Rewrite the pipeline's JSON for release. Returns the clip's counts.
+
+## `main(args)`
+
+_No docstring; see source for behaviour._
