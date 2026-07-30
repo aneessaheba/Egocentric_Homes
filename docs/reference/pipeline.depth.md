@@ -49,3 +49,7 @@ float32 depth map (meters) resized back to the frame's native resolution.
 ## `write_depth_png(depth_m: np.ndarray, out_path: Path) -> None`
 
 _No docstring; see source for behaviour._
+
+## `colorize_depth(depth_m: np.ndarray) -> np.ndarray`
+
+Normalize a depth map to 0-255 and apply a colormap, for visual QA only.
