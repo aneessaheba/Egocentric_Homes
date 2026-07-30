@@ -40,3 +40,8 @@ Usage:
 ## `load_depth_model()`
 
 _No docstring; see source for behaviour._
+
+## `estimate_depth_meters(pipe, frame_bgr: np.ndarray) -> np.ndarray`
+
+Run the depth model on a downscaled copy of frame_bgr, return a
+float32 depth map (meters) resized back to the frame's native resolution.
