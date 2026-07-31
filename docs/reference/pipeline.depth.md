@@ -53,3 +53,7 @@ _No docstring; see source for behaviour._
 ## `colorize_depth(depth_m: np.ndarray) -> np.ndarray`
 
 Normalize a depth map to 0-255 and apply a colormap, for visual QA only.
+
+## `depth_entry(depth_m: np.ndarray, depth_path: Path) -> dict`
+
+_No docstring; see source for behaviour._
