@@ -17,3 +17,7 @@ Write annotation data to a JSON file.
 ## `to_csv(frames: list, path: Path) -> Path`
 
 Flatten per-frame annotations to a CSV (one row per frame).
+
+## `to_coco(frames: list, clip_name: str, path: Path, category: str='hand_interaction') -> Path`
+
+Export to a minimal COCO-compatible JSON structure.
