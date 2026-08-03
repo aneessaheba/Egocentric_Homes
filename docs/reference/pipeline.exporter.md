@@ -9,3 +9,7 @@ Supports JSON (default), flat CSV, and COCO-style JSON.
 ## `_ensure(path: Path) -> Path`
 
 _No docstring; see source for behaviour._
+
+## `to_json(data, path: Path, indent: int=2) -> Path`
+
+Write annotation data to a JSON file.
