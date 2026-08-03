@@ -15,3 +15,7 @@ PNG for each, without touching the real pipeline outputs.
 
 Usage:
   python pipeline/depth_preview.py assets/videos/WashingCup.mp4 --frames 0 150 600
+
+## `main()`
+
+_No docstring; see source for behaviour._
