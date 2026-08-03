@@ -13,3 +13,7 @@ _No docstring; see source for behaviour._
 ## `to_json(data, path: Path, indent: int=2) -> Path`
 
 Write annotation data to a JSON file.
+
+## `to_csv(frames: list, path: Path) -> Path`
+
+Flatten per-frame annotations to a CSV (one row per frame).
