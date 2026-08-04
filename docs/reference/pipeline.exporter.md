@@ -21,3 +21,7 @@ Flatten per-frame annotations to a CSV (one row per frame).
 ## `to_coco(frames: list, clip_name: str, path: Path, category: str='hand_interaction') -> Path`
 
 Export to a minimal COCO-compatible JSON structure.
+
+## `summary_stats(frames: list) -> dict`
+
+Return aggregate statistics over the annotation frames.
