@@ -1,0 +1,24 @@
+# `pipeline.hand_pose`
+
+Source: [`pipeline/hand_pose.py`](../../pipeline/hand_pose.py)
+
+hand_pose.py
+────────────
+Full 21-point hand tracking using MediaPipe HandLandmarker (Tasks API).
+
+Detects up to 2 hands per frame and draws all 21 landmarks:
+  - WRIST (landmark 0) — base of palm
+  - 4 landmarks per finger × 5 fingers = 20 finger joints
+  - Connecting lines between joints forming the full hand skeleton
+
+Left hand = red,  Right hand = blue.
+
+Usage:
+  From pre-extracted frames:
+    python pipeline/hand_pose.py --frames "assets/processed/frames/Cutting Banana"
+
+  From video:
+    python pipeline/hand_pose.py assets/videos/WashingCup.mp4
+
+  Quick test (saves 5 sample frames):
+    python pipeline/hand_pose.py --test
