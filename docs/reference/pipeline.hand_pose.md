@@ -22,3 +22,7 @@ Usage:
 
   Quick test (saves 5 sample frames):
     python pipeline/hand_pose.py --test
+
+## `load_detector()`
+
+Create and return the MediaPipe HandLandmarker detector.
