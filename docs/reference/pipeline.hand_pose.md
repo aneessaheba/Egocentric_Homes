@@ -36,3 +36,7 @@ Returns:
   wrist_data — list of dicts, one per detected hand:
                {"label": "Left"|"Right", "confidence": float,
                 "px": int, "py": int}
+
+## `run_test()`
+
+Process 100 frames and save 5 sample PNGs to check quality.
