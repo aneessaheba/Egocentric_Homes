@@ -26,3 +26,13 @@ Usage:
 ## `load_detector()`
 
 Create and return the MediaPipe HandLandmarker detector.
+
+## `process_frame(detector, frame: np.ndarray, width: int, height: int) -> tuple`
+
+Detect hands in one frame and draw a dot at each wrist.
+
+Returns:
+  annotated  — BGR image with wrist dots drawn
+  wrist_data — list of dicts, one per detected hand:
+               {"label": "Left"|"Right", "confidence": float,
+                "px": int, "py": int}
