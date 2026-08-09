@@ -40,3 +40,7 @@ Returns:
 ## `run_test()`
 
 Process 100 frames and save 5 sample PNGs to check quality.
+
+## `process_frames(frames_dir: str, fps: float=29.97)`
+
+Read pre-extracted frames, detect wrists, save annotated PNGs + JSON.
