@@ -44,3 +44,7 @@ Process 100 frames and save 5 sample PNGs to check quality.
 ## `process_frames(frames_dir: str, fps: float=29.97)`
 
 Read pre-extracted frames, detect wrists, save annotated PNGs + JSON.
+
+## `stitch_handpose_video(annotated_dir: Path, clip_name: str, fps: float, width: int, height: int)`
+
+Stitch annotated PNGs into a handpose video.
