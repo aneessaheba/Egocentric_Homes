@@ -48,3 +48,10 @@ Read pre-extracted frames, detect wrists, save annotated PNGs + JSON.
 ## `stitch_handpose_video(annotated_dir: Path, clip_name: str, fps: float, width: int, height: int)`
 
 Stitch annotated PNGs into a handpose video.
+
+## `process_video(video_path: str, output_video: bool=False, save_frames: bool=True)`
+
+Read directly from video file and process every frame.
+
+save_frames=False skips the per-frame 4K preview PNGs (about 9 MB each),
+which are debug output only. The dataset outputs are written either way.
