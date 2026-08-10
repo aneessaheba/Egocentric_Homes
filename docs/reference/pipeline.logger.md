@@ -11,3 +11,7 @@ _No docstring; see source for behaviour._
 ### `_ColourFormatter.format(self, record)`
 
 _No docstring; see source for behaviour._
+
+## class `Logger`
+
+Per-session logger with optional file sink and stage timing.
