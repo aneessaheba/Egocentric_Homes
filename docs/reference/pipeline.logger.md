@@ -15,3 +15,7 @@ _No docstring; see source for behaviour._
 ## class `Logger`
 
 Per-session logger with optional file sink and stage timing.
+
+### `Logger.__init__(self, name: str='pipeline', level: str='INFO', log_dir=None, verbose: bool=False)`
+
+_No docstring; see source for behaviour._
