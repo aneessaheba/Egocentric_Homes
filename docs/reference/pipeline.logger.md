@@ -27,3 +27,7 @@ _No docstring; see source for behaviour._
 ### `Logger.stage_done(self, name: str)`
 
 _No docstring; see source for behaviour._
+
+### `Logger.flush(self)`
+
+_No docstring; see source for behaviour._
