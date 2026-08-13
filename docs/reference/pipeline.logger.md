@@ -31,3 +31,7 @@ _No docstring; see source for behaviour._
 ### `Logger.flush(self)`
 
 _No docstring; see source for behaviour._
+
+## `get_logger(name: str='pipeline', **kwargs) -> 'Logger'`
+
+Convenience factory — returns a configured Logger instance.
