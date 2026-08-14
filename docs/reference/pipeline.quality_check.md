@@ -1,0 +1,14 @@
+# `pipeline.quality_check`
+
+Source: [`pipeline/quality_check.py`](../../pipeline/quality_check.py)
+
+quality_check.py
+────────────────
+Video quality checker for egocentric household activity recordings.
+
+Runs 5 checks per video (basic properties, hand detection, blur, brightness,
+audio narration) and produces a scored quality report saved as JSON.
+
+Usage:
+  Single video : python pipeline/quality_check.py assets/videos/WashingCup.mp4
+  All videos   : python pipeline/quality_check.py assets/videos/
