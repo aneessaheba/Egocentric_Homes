@@ -12,3 +12,7 @@ audio narration) and produces a scored quality report saved as JSON.
 Usage:
   Single video : python pipeline/quality_check.py assets/videos/WashingCup.mp4
   All videos   : python pipeline/quality_check.py assets/videos/
+
+## `ffprobe(video_path: Path) -> dict`
+
+Run ffprobe on a video and return the parsed JSON output.
