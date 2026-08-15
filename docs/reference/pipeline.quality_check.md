@@ -16,3 +16,7 @@ Usage:
 ## `ffprobe(video_path: Path) -> dict`
 
 Run ffprobe on a video and return the parsed JSON output.
+
+## `check_basic(video_path: Path) -> dict`
+
+Return basic video properties using OpenCV and ffprobe.
