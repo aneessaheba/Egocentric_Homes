@@ -20,3 +20,7 @@ Run ffprobe on a video and return the parsed JSON output.
 ## `check_basic(video_path: Path) -> dict`
 
 Return basic video properties using OpenCV and ffprobe.
+
+## `check_hands(video_path: Path) -> dict`
+
+Sample every 10th frame, detect hands, return detection statistics.
