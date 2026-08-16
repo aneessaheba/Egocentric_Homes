@@ -32,3 +32,7 @@ Sample every 10th frame, compute Laplacian variance (blur score).
 ## `check_brightness(video_path: Path) -> dict`
 
 Sample every 10th frame, compute average pixel brightness.
+
+## `check_narration(video_path: Path, has_audio: bool) -> dict`
+
+If video has audio, extract it and run Whisper to detect narration.
