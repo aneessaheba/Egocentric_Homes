@@ -28,3 +28,7 @@ Sample every 10th frame, detect hands, return detection statistics.
 ## `check_blur(video_path: Path) -> dict`
 
 Sample every 10th frame, compute Laplacian variance (blur score).
+
+## `check_brightness(video_path: Path) -> dict`
+
+Sample every 10th frame, compute average pixel brightness.
