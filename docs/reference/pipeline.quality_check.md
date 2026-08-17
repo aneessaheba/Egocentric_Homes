@@ -36,3 +36,7 @@ Sample every 10th frame, compute average pixel brightness.
 ## `check_narration(video_path: Path, has_audio: bool) -> dict`
 
 If video has audio, extract it and run Whisper to detect narration.
+
+## `compute_score(basic: dict, hands: dict, blur: dict, brightness: dict, narr: dict) -> tuple`
+
+Compute a 0-100 quality score and return (score, list_of_issues).
