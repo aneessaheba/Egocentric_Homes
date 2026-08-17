@@ -48,3 +48,7 @@ Return a verdict string based on the score.
 ## `print_report(video_path: Path, basic: dict, hands: dict, blur: dict, brightness: dict, narr: dict, score: int)`
 
 Print a formatted quality report for one video to the terminal.
+
+## `analyse_video(video_path: Path) -> dict`
+
+Run all checks on one video and return the full result dict.
