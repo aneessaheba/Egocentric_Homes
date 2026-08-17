@@ -40,3 +40,7 @@ If video has audio, extract it and run Whisper to detect narration.
 ## `compute_score(basic: dict, hands: dict, blur: dict, brightness: dict, narr: dict) -> tuple`
 
 Compute a 0-100 quality score and return (score, list_of_issues).
+
+## `verdict(score: int) -> str`
+
+Return a verdict string based on the score.
