@@ -44,3 +44,7 @@ Compute a 0-100 quality score and return (score, list_of_issues).
 ## `verdict(score: int) -> str`
 
 Return a verdict string based on the score.
+
+## `print_report(video_path: Path, basic: dict, hands: dict, blur: dict, brightness: dict, narr: dict, score: int)`
+
+Print a formatted quality report for one video to the terminal.
