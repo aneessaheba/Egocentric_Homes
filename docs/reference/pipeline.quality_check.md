@@ -52,3 +52,7 @@ Print a formatted quality report for one video to the terminal.
 ## `analyse_video(video_path: Path) -> dict`
 
 Run all checks on one video and return the full result dict.
+
+## `print_summary(reports: list)`
+
+Print a summary table of all processed videos.
