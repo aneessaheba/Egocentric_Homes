@@ -23,3 +23,9 @@ Usage:
   Single video : python pipeline/quality_gate.py assets/videos/WashingCup.mp4
   All videos   : python pipeline/quality_gate.py assets/videos/
   Dry run      : python pipeline/quality_gate.py assets/videos/ --dry-run
+
+## `gate_video(video_path: Path, dry_run: bool=False) -> dict`
+
+Score one video; move it to rejected/ if below threshold. Returns the quality report.
+
+dry_run=True scores and prints the verdict but never moves any files.
