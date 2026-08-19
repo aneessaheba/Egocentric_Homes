@@ -29,3 +29,7 @@ Usage:
 Score one video; move it to rejected/ if below threshold. Returns the quality report.
 
 dry_run=True scores and prints the verdict but never moves any files.
+
+## `print_summary(reports: list)`
+
+_No docstring; see source for behaviour._
