@@ -21,3 +21,13 @@ Then it combines all outputs into one final annotation JSON per clip:
 Usage:
   python pipeline/run_pipeline.py              # process all videos
   python pipeline/run_pipeline.py --resume     # skip clips that already have a _full.json
+
+## `load_clip_metadata() -> dict`
+
+Load assets/clip_metadata.csv into a dict keyed by filename stem.
+
+Columns: filename, activity_category, activity_label, participant_id,
+         home_id, room, camera_model.
+
+Returns {} if the CSV doesn't exist — callers must handle missing
+metadata explicitly (null fields + a printed warning), not guess.
