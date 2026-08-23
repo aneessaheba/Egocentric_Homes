@@ -31,3 +31,12 @@ Columns: filename, activity_category, activity_label, participant_id,
 
 Returns {} if the CSV doesn't exist — callers must handle missing
 metadata explicitly (null fields + a printed warning), not guess.
+
+## `find_narration_id_for_frame(timestamp_sec: float, narrations: list)`
+
+Given a frame's timestamp and the list of narration segments,
+return the id of the narration segment that was being spoken at that
+moment, or None if no segment covers this timestamp.
+
+A narration covers a frame if:
+  segment["start"] <= timestamp_sec < segment["end"]
