@@ -62,3 +62,14 @@ Parameters:
   name       — human-readable module name for the status line, e.g. "Hand pose"
   func       — the process_video function to call, e.g. hand_pose.process_video
   video_path — Path object pointing to the .mp4 file
+
+## `build_annotation(video_path: Path, clip_index: int, clip_metadata: dict) -> dict | None`
+
+Load the hand pose, arm pose, and narration JSON for one clip, merge them
+together under the unified schema, and return the combined annotation dict.
+
+Returns None if the required input files are missing.
+
+Key rule: every frame gets the same key set every time — "hands", "arm",
+"segmentation", "depth", "narration_id" — defaulting to null/empty rather
+than being omitted when a given modality wasn't run for this clip.
