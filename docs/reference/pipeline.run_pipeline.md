@@ -40,3 +40,13 @@ moment, or None if no segment covers this timestamp.
 
 A narration covers a frame if:
   segment["start"] <= timestamp_sec < segment["end"]
+
+## `clip_id_from_index(index: int) -> str`
+
+Create a short dataset ID string for a clip.
+index 0 → "HH_001"
+index 1 → "HH_002"
+etc.
+
+"HH" stands for HomeHands.
+zfill(3) pads the number with leading zeros to three digits.
