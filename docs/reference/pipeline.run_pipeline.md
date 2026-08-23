@@ -50,3 +50,15 @@ etc.
 
 "HH" stands for HomeHands.
 zfill(3) pads the number with leading zeros to three digits.
+
+## `run_module(name: str, func, video_path: Path) -> bool`
+
+Run a single pipeline function (hand_pose, segmentation, or transcribe)
+on one video, catch any errors, and print a status line.
+
+Returns True if the module succeeded, False if it raised an exception.
+
+Parameters:
+  name       — human-readable module name for the status line, e.g. "Hand pose"
+  func       — the process_video function to call, e.g. hand_pose.process_video
+  video_path — Path object pointing to the .mp4 file
