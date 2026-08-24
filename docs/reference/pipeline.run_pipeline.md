@@ -73,3 +73,11 @@ Returns None if the required input files are missing.
 Key rule: every frame gets the same key set every time — "hands", "arm",
 "segmentation", "depth", "narration_id" — defaulting to null/empty rather
 than being omitted when a given modality wasn't run for this clip.
+
+## `main(resume: bool=False)`
+
+Entry point — discovers all videos, runs the three pipeline modules on each,
+merges outputs into final annotations, and prints the summary.
+
+resume=True skips any clip that already has a _full.json in ANNOTATIONS_DIR,
+so a crashed run can be continued without re-processing finished clips.
