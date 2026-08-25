@@ -35,3 +35,7 @@ Outputs:
 
 Usage:
   python pipeline/segmentation.py assets/videos/WashingCup.mp4
+
+## `load_sam2() -> SAM2ImagePredictor`
+
+_No docstring; see source for behaviour._
