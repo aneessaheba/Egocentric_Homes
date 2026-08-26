@@ -43,3 +43,7 @@ _No docstring; see source for behaviour._
 ## `clip_box(box, frame_w: int, frame_h: int) -> np.ndarray`
 
 _No docstring; see source for behaviour._
+
+## `hand_box_from_wrist(wrist: dict, frame_w: int, frame_h: int) -> np.ndarray`
+
+Tight, padded bbox around one hand's 21 MediaPipe keypoints.
