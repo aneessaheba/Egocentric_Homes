@@ -39,3 +39,7 @@ Usage:
 ## `load_sam2() -> SAM2ImagePredictor`
 
 _No docstring; see source for behaviour._
+
+## `clip_box(box, frame_w: int, frame_h: int) -> np.ndarray`
+
+_No docstring; see source for behaviour._
