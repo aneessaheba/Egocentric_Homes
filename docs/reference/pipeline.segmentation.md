@@ -59,3 +59,7 @@ Save a boolean mask as a binary grayscale PNG (255=mask, 0=background).
 ## `mask_entry(category: str, label: str, mask_bool, mask_path: Path) -> dict`
 
 Build one entry of the unified `segmentation.masks[]` list.
+
+## `paint_mask(img: np.ndarray, mask: np.ndarray, color_bgr: tuple, alpha: float=1.0) -> np.ndarray`
+
+Return a copy of img with mask pixels blended toward color_bgr.
