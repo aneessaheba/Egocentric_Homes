@@ -51,3 +51,7 @@ Tight, padded bbox around one hand's 21 MediaPipe keypoints.
 ## `dilate_box(box: np.ndarray, scale: float, frame_w: int, frame_h: int) -> np.ndarray`
 
 Expand `box` to `scale`x its own width/height, centered on the same point.
+
+## `write_mask_png(mask_bool: np.ndarray, out_path: Path) -> tuple`
+
+Save a boolean mask as a binary grayscale PNG (255=mask, 0=background).
