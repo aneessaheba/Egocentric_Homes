@@ -47,3 +47,7 @@ _No docstring; see source for behaviour._
 ## `hand_box_from_wrist(wrist: dict, frame_w: int, frame_h: int) -> np.ndarray`
 
 Tight, padded bbox around one hand's 21 MediaPipe keypoints.
+
+## `dilate_box(box: np.ndarray, scale: float, frame_w: int, frame_h: int) -> np.ndarray`
+
+Expand `box` to `scale`x its own width/height, centered on the same point.
