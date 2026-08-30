@@ -74,3 +74,9 @@ Returns:
   raw_masks  — [(category, label, mask_bool, file_suffix), ...] kept in memory
                so the next PROCESS_EVERY_N-1 frames can re-save the same
                arrays under their own filenames (real files, not omitted).
+
+## `restamp_masks(raw_masks: list, masks_dir: Path, frame_id: int) -> dict`
+
+Re-save a previously computed frame's mask arrays under this frame's own
+filenames — keeps every interpolated frame backed by a real file on disk
+instead of pointing multiple frames at one shared path.
