@@ -63,3 +63,14 @@ Build one entry of the unified `segmentation.masks[]` list.
 ## `paint_mask(img: np.ndarray, mask: np.ndarray, color_bgr: tuple, alpha: float=1.0) -> np.ndarray`
 
 Return a copy of img with mask pixels blended toward color_bgr.
+
+## `segment_frame(predictor, frame_bgr, wrist_data: list, frame_w: int, frame_h: int, masks_dir: Path, frame_id: int)`
+
+Run SAM2 box-prompted segmentation for every hand in `wrist_data`.
+
+Returns:
+  annotated  — preview frame with hand (solid) + object (translucent) masks painted
+  seg_entry  — {"method", "prompted_by", "masks": [...]} for this frame's JSON
+  raw_masks  — [(category, label, mask_bool, file_suffix), ...] kept in memory
+               so the next PROCESS_EVERY_N-1 frames can re-save the same
+               arrays under their own filenames (real files, not omitted).
