@@ -80,3 +80,10 @@ Returns:
 Re-save a previously computed frame's mask arrays under this frame's own
 filenames — keeps every interpolated frame backed by a real file on disk
 instead of pointing multiple frames at one shared path.
+
+## `process_video(video_path_str: str, output_video: bool=False, save_frames: bool=True)`
+
+Segment hands and active objects through a video.
+
+save_frames=False skips the per-frame 4K preview PNGs (about 9 MB each),
+which are debug output only. The dataset outputs are written either way.
