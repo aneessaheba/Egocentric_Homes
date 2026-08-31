@@ -22,3 +22,11 @@ Usage:
 
 Make sure ffmpeg is installed and reachable.
 If not found, print installation instructions and exit.
+
+## `extract_audio(video_path: Path, audio_path: Path)`
+
+Pull only the audio stream out of the video and save it as a WAV file.
+
+Why WAV at 16 kHz mono?
+  Whisper was trained on audio at 16 000 samples per second (16 kHz), mono.
+  Giving it exactly that format gives the best transcription accuracy.
