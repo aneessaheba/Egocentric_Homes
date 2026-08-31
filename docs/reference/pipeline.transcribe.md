@@ -17,3 +17,8 @@ Usage:
   python pipeline/transcribe.py assets/videos/WashingCup.mp4
   python pipeline/transcribe.py assets/videos/WashingCup.mp4 --language hi   # Hindi
   python pipeline/transcribe.py assets/videos/WashingCup.mp4 --language es   # Spanish
+
+## `check_ffmpeg()`
+
+Make sure ffmpeg is installed and reachable.
+If not found, print installation instructions and exit.
