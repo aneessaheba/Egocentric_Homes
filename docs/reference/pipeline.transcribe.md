@@ -30,3 +30,14 @@ Pull only the audio stream out of the video and save it as a WAV file.
 Why WAV at 16 kHz mono?
   Whisper was trained on audio at 16 000 samples per second (16 kHz), mono.
   Giving it exactly that format gives the best transcription accuracy.
+
+## `transcribe_audio(audio_path: Path, model, language: str='en') -> list`
+
+Run Whisper on the WAV file and return a list of timed segments.
+
+Each segment is a dict like:
+  {"id": 1, "start": 0.0, "end": 2.3, "text": "I am picking up the cup"}
+
+Whisper breaks the audio into sentence-like chunks automatically.
+word_timestamps=True asks Whisper to also track timing at the word level,
+which makes the segment boundaries more precise.
