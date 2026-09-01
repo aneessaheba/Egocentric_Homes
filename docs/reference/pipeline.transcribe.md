@@ -41,3 +41,19 @@ Each segment is a dict like:
 Whisper breaks the audio into sentence-like chunks automatically.
 word_timestamps=True asks Whisper to also track timing at the word level,
 which makes the segment boundaries more precise.
+
+## `write_srt(segments: list, srt_path: Path)`
+
+Write segments to a .srt (SubRip Text) subtitle file.
+
+The SRT format looks like this:
+
+    1
+    00:00:00,000 --> 00:00:02,300
+    I am picking up the cup
+
+    2
+    00:00:02,300 --> 00:00:05,100
+    I am turning on the tap
+
+The blank line between entries is required by the SRT standard.
