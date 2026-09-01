@@ -57,3 +57,8 @@ The SRT format looks like this:
     I am turning on the tap
 
 The blank line between entries is required by the SRT standard.
+
+## `parse_srt(srt_path: Path) -> list`
+
+Parse a .srt file and return a list of subtitle dicts.
+Each dict: {"start": float_seconds, "end": float_seconds, "text": str}
