@@ -62,3 +62,11 @@ The blank line between entries is required by the SRT standard.
 
 Parse a .srt file and return a list of subtitle dicts.
 Each dict: {"start": float_seconds, "end": float_seconds, "text": str}
+
+## `burn_subtitles(video_path: Path, srt_path: Path, output_path: Path)`
+
+Burn subtitles into the video using OpenCV — no libass/ffmpeg filter needed.
+
+Reads every frame, draws the active subtitle text in white with a black
+outline at the bottom-center, then writes a new video with the same FPS.
+Audio is re-muxed from the original with a second ffmpeg call.
