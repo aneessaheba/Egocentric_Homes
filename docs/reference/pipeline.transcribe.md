@@ -70,3 +70,15 @@ Burn subtitles into the video using OpenCV — no libass/ffmpeg filter needed.
 Reads every frame, draws the active subtitle text in white with a black
 outline at the bottom-center, then writes a new video with the same FPS.
 Audio is re-muxed from the original with a second ffmpeg call.
+
+## `write_json(clip_name: str, segments: list, total_duration: float, json_path: Path)`
+
+Save the transcription as a structured JSON file.
+
+Format:
+{
+  "clip_name": "WashingCup",
+  "total_segments": 12,
+  "total_duration_sec": 76.1,
+  "narrations": [ {"id": 1, "start": 0.0, "end": 2.3, "text": "..."}, ... ]
+}
