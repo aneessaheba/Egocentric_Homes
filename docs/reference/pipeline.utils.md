@@ -11,3 +11,7 @@ Covers: JSON I/O, video metadata, directory setup, and progress printing.
 ## `load_json(path: Path) -> dict | list | None`
 
 Load a JSON file and return its contents, or None if the file doesn't exist.
+
+## `save_json(data: dict | list, path: Path, indent: int=2)`
+
+Write data to a JSON file, creating parent directories as needed.
