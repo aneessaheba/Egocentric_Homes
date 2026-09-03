@@ -7,3 +7,7 @@ utils.py
 Shared utility functions used across the HomeHands pipeline.
 
 Covers: JSON I/O, video metadata, directory setup, and progress printing.
+
+## `load_json(path: Path) -> dict | list | None`
+
+Load a JSON file and return its contents, or None if the file doesn't exist.
