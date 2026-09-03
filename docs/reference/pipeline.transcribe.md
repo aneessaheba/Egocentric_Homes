@@ -82,3 +82,11 @@ Format:
   "total_duration_sec": 76.1,
   "narrations": [ {"id": 1, "start": 0.0, "end": 2.3, "text": "..."}, ... ]
 }
+
+## `process_video(video_path: str, language: str='en')`
+
+Runs all transcription steps for one video file end-to-end.
+
+language: ISO 639-1 code passed to Whisper (default "en").
+          Use "hi" for Hindi, "es" for Spanish, etc.
+          Pass None to let Whisper auto-detect.
