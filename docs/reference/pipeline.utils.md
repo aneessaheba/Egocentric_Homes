@@ -15,3 +15,14 @@ Load a JSON file and return its contents, or None if the file doesn't exist.
 ## `save_json(data: dict | list, path: Path, indent: int=2)`
 
 Write data to a JSON file, creating parent directories as needed.
+
+## `video_info(video_path: Path) -> dict`
+
+Return basic metadata for a video file without decoding any frames.
+
+Returns:
+    {
+      "width": int, "height": int,
+      "fps": float, "total_frames": int,
+      "duration_sec": float
+    }
