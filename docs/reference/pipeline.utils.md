@@ -26,3 +26,7 @@ Returns:
       "fps": float, "total_frames": int,
       "duration_sec": float
     }
+
+## `ensure_dirs(*paths: Path)`
+
+Create one or more directories (and any missing parents) if they don't exist.
