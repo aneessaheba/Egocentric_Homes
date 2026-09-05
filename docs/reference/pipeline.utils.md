@@ -38,3 +38,7 @@ Simple wall-clock timer.
 ### `Timer.__init__(self)`
 
 _No docstring; see source for behaviour._
+
+### `Timer.elapsed(self) -> float`
+
+_No docstring; see source for behaviour._
