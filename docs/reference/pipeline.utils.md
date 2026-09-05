@@ -34,3 +34,7 @@ Create one or more directories (and any missing parents) if they don't exist.
 ## class `Timer`
 
 Simple wall-clock timer.
+
+### `Timer.__init__(self)`
+
+_No docstring; see source for behaviour._
