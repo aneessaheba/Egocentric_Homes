@@ -46,3 +46,7 @@ _No docstring; see source for behaviour._
 ### `Timer.elapsed_str(self) -> str`
 
 _No docstring; see source for behaviour._
+
+## `print_progress(frame_id: int, total: int, timer: Timer, every: int=100)`
+
+Print a progress line every `every` frames.
