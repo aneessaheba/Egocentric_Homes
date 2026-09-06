@@ -42,3 +42,7 @@ _No docstring; see source for behaviour._
 ### `Timer.elapsed(self) -> float`
 
 _No docstring; see source for behaviour._
+
+### `Timer.elapsed_str(self) -> str`
+
+_No docstring; see source for behaviour._
