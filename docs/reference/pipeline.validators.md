@@ -13,3 +13,7 @@ Ensure path points to an existing, supported video file.
 ## `validate_video_dir(path: Union[str, Path]) -> Path`
 
 Ensure path is a directory containing at least one .mp4 file.
+
+## `validate_score(value: float, lo: float=0.0, hi: float=100.0, name: str='score') -> float`
+
+_No docstring; see source for behaviour._
