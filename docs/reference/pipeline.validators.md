@@ -17,3 +17,7 @@ Ensure path is a directory containing at least one .mp4 file.
 ## `validate_score(value: float, lo: float=0.0, hi: float=100.0, name: str='score') -> float`
 
 _No docstring; see source for behaviour._
+
+## `validate_confidence(value: float, name: str='confidence') -> float`
+
+_No docstring; see source for behaviour._
