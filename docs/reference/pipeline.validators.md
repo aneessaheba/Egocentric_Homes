@@ -29,3 +29,7 @@ _No docstring; see source for behaviour._
 ## `validate_resolution(width: int, height: int)`
 
 _No docstring; see source for behaviour._
+
+## `validate_duration(seconds: float, min_sec: float=1.0, max_sec: float=300.0) -> float`
+
+_No docstring; see source for behaviour._
