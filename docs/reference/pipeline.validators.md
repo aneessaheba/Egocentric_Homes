@@ -37,3 +37,7 @@ _No docstring; see source for behaviour._
 ## `validate_language(code: str) -> str`
 
 _No docstring; see source for behaviour._
+
+## `validate_clip_name(name: str) -> str`
+
+_No docstring; see source for behaviour._
