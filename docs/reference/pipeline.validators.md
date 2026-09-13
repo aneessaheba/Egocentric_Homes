@@ -41,3 +41,7 @@ _No docstring; see source for behaviour._
 ## `validate_clip_name(name: str) -> str`
 
 _No docstring; see source for behaviour._
+
+## `validate_model_path(path: Union[str, Path]) -> Path`
+
+_No docstring; see source for behaviour._
