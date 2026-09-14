@@ -49,3 +49,7 @@ _No docstring; see source for behaviour._
 ## `validate_output_dir(path: Union[str, Path]) -> Path`
 
 _No docstring; see source for behaviour._
+
+## `validate_quality_weights(weights: dict) -> dict`
+
+_No docstring; see source for behaviour._
