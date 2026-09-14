@@ -45,3 +45,7 @@ _No docstring; see source for behaviour._
 ## `validate_model_path(path: Union[str, Path]) -> Path`
 
 _No docstring; see source for behaviour._
+
+## `validate_output_dir(path: Union[str, Path]) -> Path`
+
+_No docstring; see source for behaviour._
