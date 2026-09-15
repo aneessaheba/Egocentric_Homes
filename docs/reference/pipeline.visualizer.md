@@ -5,3 +5,7 @@ Source: [`pipeline/visualizer.py`](../../pipeline/visualizer.py)
 visualizer.py — Draw annotation overlays on video frames.
 
 Provides OpenCV drawing helpers for each pipeline stage.
+
+## `draw_hand_landmarks(frame, landmarks: list, colour=_GREEN, radius: int=4)`
+
+Draw hand keypoints and skeleton on *frame* in-place.
