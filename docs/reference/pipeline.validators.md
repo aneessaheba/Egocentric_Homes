@@ -53,3 +53,7 @@ _No docstring; see source for behaviour._
 ## `validate_quality_weights(weights: dict) -> dict`
 
 _No docstring; see source for behaviour._
+
+## `validate_batch_size(n: int) -> int`
+
+_No docstring; see source for behaviour._
