@@ -9,3 +9,7 @@ Provides OpenCV drawing helpers for each pipeline stage.
 ## `draw_hand_landmarks(frame, landmarks: list, colour=_GREEN, radius: int=4)`
 
 Draw hand keypoints and skeleton on *frame* in-place.
+
+## `draw_arm_skeleton(frame, keypoints: list, colour=_BLUE, thickness: int=2)`
+
+Draw arm skeleton from YOLO pose keypoints.
