@@ -1,0 +1,24 @@
+# `sim.bc`
+
+Source: [`sim/bc.py`](../../sim/bc.py)
+
+bc.py
+─────
+Language-conditioned behaviour cloning on the household tasks in tasks.py.
+
+  collect   Run the scripted expert and save successful demonstrations.
+            Noise is injected into the executed action (the clean expert
+            action is what gets recorded) so the data covers recoveries.
+  train     Fit an MLP policy: simulator state + frozen sentence embedding
+            of the instruction -> action.
+  eval      Run the policy closed-loop in MuJoCo and report success rates,
+            on training phrasings, held-out phrasings, and two language
+            ablations.
+
+The policy sees simulator state (hand, cups, beads, plate, bowl), not images.
+The instruction is the only thing telling it which task and which cup.
+
+Usage:
+  python sim/bc.py collect --demos 200
+  python sim/bc.py train
+  python sim/bc.py eval --episodes 50
