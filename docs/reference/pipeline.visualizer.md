@@ -21,3 +21,7 @@ Return a BGR heatmap frame from a depth array.
 ## `draw_quality_hud(frame, score: float, frame_id: Optional[int]=None)`
 
 Overlay a quality score badge in the top-right corner.
+
+## `open_video_writer(out_path: Path, fps: float, width: int, height: int)`
+
+Return an open cv2.VideoWriter for the given path and dimensions.
