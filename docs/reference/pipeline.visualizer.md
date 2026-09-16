@@ -13,3 +13,7 @@ Draw hand keypoints and skeleton on *frame* in-place.
 ## `draw_arm_skeleton(frame, keypoints: list, colour=_BLUE, thickness: int=2)`
 
 Draw arm skeleton from YOLO pose keypoints.
+
+## `draw_depth_heatmap(depth_array, alpha: float=0.5)`
+
+Return a BGR heatmap frame from a depth array.
