@@ -17,3 +17,7 @@ Draw arm skeleton from YOLO pose keypoints.
 ## `draw_depth_heatmap(depth_array, alpha: float=0.5)`
 
 Return a BGR heatmap frame from a depth array.
+
+## `draw_quality_hud(frame, score: float, frame_id: Optional[int]=None)`
+
+Overlay a quality score badge in the top-right corner.
