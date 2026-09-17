@@ -22,3 +22,7 @@ Usage:
   python sim/bc.py collect --demos 200
   python sim/bc.py train
   python sim/bc.py eval --episodes 50
+
+## class `TextEncoder`
+
+Frozen MiniLM sentence embeddings (mean-pooled, L2-normalised), cached.
