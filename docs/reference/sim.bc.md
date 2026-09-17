@@ -26,3 +26,7 @@ Usage:
 ## class `TextEncoder`
 
 Frozen MiniLM sentence embeddings (mean-pooled, L2-normalised), cached.
+
+### `TextEncoder.__init__(self)`
+
+_No docstring; see source for behaviour._
