@@ -42,3 +42,7 @@ _No docstring; see source for behaviour._
 ### `Policy.__init__(self, obs_dim, lang_dim, act_dim, hidden=512)`
 
 _No docstring; see source for behaviour._
+
+### `Policy.forward(self, obs, lang)`
+
+_No docstring; see source for behaviour._
