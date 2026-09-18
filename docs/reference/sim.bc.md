@@ -34,3 +34,7 @@ _No docstring; see source for behaviour._
 ### `TextEncoder.__call__(self, text: str) -> np.ndarray`
 
 _No docstring; see source for behaviour._
+
+## class `Policy(nn.Module)`
+
+_No docstring; see source for behaviour._
