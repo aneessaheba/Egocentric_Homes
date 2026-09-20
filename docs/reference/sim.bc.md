@@ -54,3 +54,7 @@ _No docstring; see source for behaviour._
 ## `train(epochs: int, seed: int)`
 
 _No docstring; see source for behaviour._
+
+## `load_policy()`
+
+_No docstring; see source for behaviour._
