@@ -50,3 +50,7 @@ _No docstring; see source for behaviour._
 ## `collect(demos_per_task: int, seed: int, noise: float)`
 
 _No docstring; see source for behaviour._
+
+## `train(epochs: int, seed: int)`
+
+_No docstring; see source for behaviour._
