@@ -46,3 +46,7 @@ _No docstring; see source for behaviour._
 ### `Policy.forward(self, obs, lang)`
 
 _No docstring; see source for behaviour._
+
+## `collect(demos_per_task: int, seed: int, noise: float)`
+
+_No docstring; see source for behaviour._
