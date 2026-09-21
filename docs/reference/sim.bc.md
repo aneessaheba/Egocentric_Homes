@@ -62,3 +62,7 @@ _No docstring; see source for behaviour._
 ## `rollout(env, policy, mean, std, lang_vec, task, color, frames=None)`
 
 _No docstring; see source for behaviour._
+
+## `evaluate(episodes: int, seed: int)`
+
+_No docstring; see source for behaviour._
