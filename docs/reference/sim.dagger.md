@@ -19,3 +19,12 @@ expert demonstrations, so the comparison is interaction against more data.
 
 Usage:
   python sim/dagger.py --rounds 6 --seed-demos 10 --episodes 30 --eval 50
+
+## class `RelabelExpert(ScriptedExpert)`
+
+Expert that labels any state, including ones it did not drive itself.
+
+The scripted expert steps through phases on its own timers, which go
+wrong when a different policy is in control. This one works out what to
+do from the current state alone: is the cup in the hand, where is the
+hand relative to the cup and the goal.
