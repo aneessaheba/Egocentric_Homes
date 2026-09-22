@@ -66,3 +66,7 @@ _No docstring; see source for behaviour._
 ## `evaluate(episodes: int, seed: int)`
 
 _No docstring; see source for behaviour._
+
+## `video(seed: int=7)`
+
+_No docstring; see source for behaviour._
