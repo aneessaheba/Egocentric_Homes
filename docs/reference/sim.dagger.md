@@ -32,3 +32,7 @@ hand relative to the cup and the goal.
 ### `RelabelExpert.act(self)`
 
 _No docstring; see source for behaviour._
+
+## `expert_episodes(env, enc, rng, n_per_task)`
+
+Clean expert demonstrations (no noise). Returns a list of episodes.
