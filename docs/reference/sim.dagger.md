@@ -36,3 +36,10 @@ _No docstring; see source for behaviour._
 ## `expert_episodes(env, enc, rng, n_per_task)`
 
 Clean expert demonstrations (no noise). Returns a list of episodes.
+
+## `policy_episodes(env, enc, rng, policy, mean, std, n_per_task, beta=0.0)`
+
+Roll out the policy; label each visited state with the expert's action.
+
+With probability `beta` per step the expert's action is executed instead of
+the policy's, so early rounds still reach the later stages of each task.
