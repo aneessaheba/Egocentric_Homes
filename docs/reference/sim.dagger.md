@@ -43,3 +43,7 @@ Roll out the policy; label each visited state with the expert's action.
 
 With probability `beta` per step the expert's action is executed instead of
 the policy's, so early rounds still reach the later stages of each task.
+
+## `fit(episodes, tag, epochs, seed)`
+
+_No docstring; see source for behaviour._
