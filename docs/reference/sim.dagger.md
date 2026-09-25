@@ -28,3 +28,7 @@ The scripted expert steps through phases on its own timers, which go
 wrong when a different policy is in control. This one works out what to
 do from the current state alone: is the cup in the hand, where is the
 hand relative to the cup and the goal.
+
+### `RelabelExpert.act(self)`
+
+_No docstring; see source for behaviour._
