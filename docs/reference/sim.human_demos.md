@@ -1,0 +1,35 @@
+# `sim.human_demos`
+
+Source: [`sim/human_demos.py`](../../sim/human_demos.py)
+
+human_demos.py
+──────────────
+Train the language-conditioned policy on demonstrations derived from the
+human video instead of from the scripted expert.
+
+  segments  Cut grasp events out of the retargeted hand tracks. A grasp event
+            is: the hand closes (pinch), holds and lifts, then opens.
+  replay    Re-anchor each event in the simulator and run it. Reports how
+            many human grasp events transfer to the robot, per event.
+  collect   Save the replays that succeed as demonstrations.
+  train     Fit the same policy as bc.py on those demonstrations only.
+  eval      Closed-loop success on pick and place.
+
+What comes from the human video: the shape of the approach, hold/transport
+and retreat paths, their speed profile, and when the hand closes and opens.
+
+What comes from the simulator (stated so nobody over-reads the result):
+  • Each path piece is moved, rotated and scaled so its end points land on
+    the task's anchors: the grasp point on the cup, the release point on the
+    plate, and the approach arriving along the gripper's approach axis.
+  • The robot moves from its start pose to the start of the human approach
+    in a straight line, and pauses while the fingers close or open.
+  • Only replays that succeed in simulation are kept.
+  • Pour is not covered: wrist rotation is not retargeted.
+
+Usage:
+  python sim/human_demos.py segments
+  python sim/human_demos.py replay --trials 10
+  python sim/human_demos.py collect --demos 200
+  python sim/human_demos.py train
+  python sim/human_demos.py eval --episodes 100
