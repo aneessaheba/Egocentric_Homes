@@ -51,3 +51,7 @@ _No docstring; see source for behaviour._
 ## `success_rates(policy_pack, enc, episodes, seed, phrases)`
 
 _No docstring; see source for behaviour._
+
+## `main(args)`
+
+_No docstring; see source for behaviour._
