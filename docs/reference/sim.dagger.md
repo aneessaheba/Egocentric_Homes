@@ -47,3 +47,7 @@ the policy's, so early rounds still reach the later stages of each task.
 ## `fit(episodes, tag, epochs, seed)`
 
 _No docstring; see source for behaviour._
+
+## `success_rates(policy_pack, enc, episodes, seed, phrases)`
+
+_No docstring; see source for behaviour._
