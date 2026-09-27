@@ -33,3 +33,7 @@ Usage:
   python sim/human_demos.py collect --demos 200
   python sim/human_demos.py train
   python sim/human_demos.py eval --episodes 100
+
+## `_events(grip, valid)`
+
+(close_frame, open_frame) pairs from the gripper signal, with hysteresis.
