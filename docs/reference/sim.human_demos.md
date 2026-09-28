@@ -49,3 +49,7 @@ _No docstring; see source for behaviour._
 ## `load_segments()`
 
 _No docstring; see source for behaviour._
+
+## `_rotation_between(a, b)`
+
+Smallest rotation taking unit vector a to unit vector b.
