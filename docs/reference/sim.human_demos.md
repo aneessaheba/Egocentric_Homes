@@ -57,3 +57,7 @@ Smallest rotation taking unit vector a to unit vector b.
 ## `_fit_ends(path, start_to_end)`
 
 Rotate and scale a path (starting at 0) so its end lands on `start_to_end`.
+
+## `build_plan(seg, task, cup_xy, plate_xy)`
+
+List of ("path", points, grip) and ("settle", point, grip) steps.
