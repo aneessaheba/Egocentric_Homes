@@ -37,3 +37,7 @@ Usage:
 ## `_events(grip, valid)`
 
 (close_frame, open_frame) pairs from the gripper signal, with hysteresis.
+
+## `_resample(pos, fps)`
+
+_No docstring; see source for behaviour._
