@@ -41,3 +41,7 @@ Usage:
 ## `_resample(pos, fps)`
 
 _No docstring; see source for behaviour._
+
+## `extract_segments()`
+
+_No docstring; see source for behaviour._
