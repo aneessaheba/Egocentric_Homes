@@ -53,3 +53,7 @@ _No docstring; see source for behaviour._
 ## `_rotation_between(a, b)`
 
 Smallest rotation taking unit vector a to unit vector b.
+
+## `_fit_ends(path, start_to_end)`
+
+Rotate and scale a path (starting at 0) so its end lands on `start_to_end`.
