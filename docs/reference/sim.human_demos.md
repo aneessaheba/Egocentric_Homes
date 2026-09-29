@@ -61,3 +61,7 @@ Rotate and scale a path (starting at 0) so its end lands on `start_to_end`.
 ## `build_plan(seg, task, cup_xy, plate_xy)`
 
 List of ("path", points, grip) and ("settle", point, grip) steps.
+
+## class `HumanReplay`
+
+Follows a plan closed-loop, emitting the same 5-D actions as the expert.
