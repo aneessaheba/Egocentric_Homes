@@ -65,3 +65,7 @@ List of ("path", points, grip) and ("settle", point, grip) steps.
 ## class `HumanReplay`
 
 Follows a plan closed-loop, emitting the same 5-D actions as the expert.
+
+### `HumanReplay.__init__(self, env, plan)`
+
+_No docstring; see source for behaviour._
