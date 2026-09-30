@@ -69,3 +69,7 @@ Follows a plan closed-loop, emitting the same 5-D actions as the expert.
 ### `HumanReplay.__init__(self, env, plan)`
 
 _No docstring; see source for behaviour._
+
+### `HumanReplay._toward(self, wp, grip)`
+
+_No docstring; see source for behaviour._
