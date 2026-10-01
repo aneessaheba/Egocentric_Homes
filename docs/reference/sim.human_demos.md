@@ -73,3 +73,7 @@ _No docstring; see source for behaviour._
 ### `HumanReplay._toward(self, wp, grip)`
 
 _No docstring; see source for behaviour._
+
+### `HumanReplay.act(self)`
+
+_No docstring; see source for behaviour._
