@@ -81,3 +81,7 @@ _No docstring; see source for behaviour._
 ## `run_replay(env, seg, task, color, rng=None, noise=0.0, record=None, frames=None)`
 
 _No docstring; see source for behaviour._
+
+## `replay(trials: int, seed: int)`
+
+_No docstring; see source for behaviour._
