@@ -89,3 +89,7 @@ _No docstring; see source for behaviour._
 ## `collect(demos_per_task: int, seed: int, noise: float, max_segments=None, out=DEMOS)`
 
 _No docstring; see source for behaviour._
+
+## `train(epochs: int, seed: int, demos=DEMOS, policy=POLICY)`
+
+_No docstring; see source for behaviour._
