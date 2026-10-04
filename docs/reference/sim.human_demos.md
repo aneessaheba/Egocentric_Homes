@@ -97,3 +97,7 @@ _No docstring; see source for behaviour._
 ## `evaluate(episodes: int, seed: int, policy=POLICY, results=RESULTS)`
 
 _No docstring; see source for behaviour._
+
+## `scaling(counts, demos: int, episodes: int, seed: int)`
+
+Success against the number of human grasp events the policy is trained on.
