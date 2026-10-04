@@ -93,3 +93,7 @@ _No docstring; see source for behaviour._
 ## `train(epochs: int, seed: int, demos=DEMOS, policy=POLICY)`
 
 _No docstring; see source for behaviour._
+
+## `evaluate(episodes: int, seed: int, policy=POLICY, results=RESULTS)`
+
+_No docstring; see source for behaviour._
