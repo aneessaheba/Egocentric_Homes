@@ -1,0 +1,23 @@
+# `sim.libero_bc`
+
+Source: [`sim/libero_bc.py`](../../sim/libero_bc.py)
+
+libero_bc.py
+────────────
+A small image-based, language-conditioned behaviour cloning policy for the
+LIBERO-Spatial benchmark, used as the baseline against pretrained SmolVLA.
+
+  prepare   Download the LIBERO-Spatial demonstrations (432 episodes from the
+            HuggingFaceVLA/libero dataset) and cache them at 128x128.
+  train     ResNet-18 on two cameras + robot state + frozen MiniLM instruction
+            embedding -> the next 10 actions.
+  eval      Closed-loop rollouts in LIBERO: 10 tasks x N episodes from the
+            benchmark's fixed initial states, 280-step limit.
+
+Runs in the separate LIBERO environment (see sim/setup_libero.sh), not the
+main pipeline environment.
+
+Usage:
+  python sim/libero_bc.py prepare
+  python sim/libero_bc.py train --epochs 15
+  python sim/libero_bc.py eval --episodes 10
