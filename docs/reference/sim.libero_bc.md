@@ -21,3 +21,7 @@ Usage:
   python sim/libero_bc.py prepare
   python sim/libero_bc.py train --epochs 15
   python sim/libero_bc.py eval --episodes 10
+
+## `suite_tasks()`
+
+_No docstring; see source for behaviour._
