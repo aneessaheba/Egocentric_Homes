@@ -25,3 +25,7 @@ Usage:
 ## `suite_tasks()`
 
 _No docstring; see source for behaviour._
+
+## `embed(texts)`
+
+_No docstring; see source for behaviour._
