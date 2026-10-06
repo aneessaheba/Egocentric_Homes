@@ -29,3 +29,7 @@ _No docstring; see source for behaviour._
 ## `embed(texts)`
 
 _No docstring; see source for behaviour._
+
+## `prepare()`
+
+_No docstring; see source for behaviour._
