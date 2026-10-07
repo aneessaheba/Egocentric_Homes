@@ -37,3 +37,7 @@ _No docstring; see source for behaviour._
 ## class `ImageBC(nn.Module)`
 
 _No docstring; see source for behaviour._
+
+### `ImageBC.__init__(self)`
+
+_No docstring; see source for behaviour._
