@@ -41,3 +41,7 @@ _No docstring; see source for behaviour._
 ### `ImageBC.__init__(self)`
 
 _No docstring; see source for behaviour._
+
+### `ImageBC.forward(self, images, state, lang)`
+
+images: (B, 2, H, W, 3) uint8; state: (B, 8) normalised; lang: (B, 384).
