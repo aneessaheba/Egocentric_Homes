@@ -33,3 +33,7 @@ _No docstring; see source for behaviour._
 ## `prepare()`
 
 _No docstring; see source for behaviour._
+
+## class `ImageBC(nn.Module)`
+
+_No docstring; see source for behaviour._
