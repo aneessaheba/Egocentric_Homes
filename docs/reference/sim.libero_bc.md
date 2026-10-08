@@ -49,3 +49,7 @@ images: (B, 2, H, W, 3) uint8; state: (B, 8) normalised; lang: (B, 384).
 ## `random_shift(images, pad=8)`
 
 Random translation by up to `pad` pixels, the standard image-BC augmentation.
+
+## `train(epochs: int, batch: int, seed: int)`
+
+_No docstring; see source for behaviour._
