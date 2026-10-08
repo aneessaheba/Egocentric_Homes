@@ -57,3 +57,7 @@ _No docstring; see source for behaviour._
 ## `quat_to_axis_angle(q)`
 
 Same conversion LeRobot applies to LIBERO's end-effector quaternion (x, y, z, w).
+
+## `evaluate(episodes: int, tasks)`
+
+_No docstring; see source for behaviour._
