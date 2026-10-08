@@ -53,3 +53,7 @@ Random translation by up to `pad` pixels, the standard image-BC augmentation.
 ## `train(epochs: int, batch: int, seed: int)`
 
 _No docstring; see source for behaviour._
+
+## `quat_to_axis_angle(q)`
+
+Same conversion LeRobot applies to LIBERO's end-effector quaternion (x, y, z, w).
