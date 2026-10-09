@@ -22,3 +22,7 @@ Setup (once):
 Usage:
   python sim/retarget.py WashingCup --hand right
   python sim/replay.py   WashingCup --hand right --video
+
+## `build_model()`
+
+Panda + table + cup + a marker showing the current target.
