@@ -30,3 +30,7 @@ Panda + table + cup + a marker showing the current target.
 ## class `DiffIK`
 
 Damped least-squares differential IK with a null-space pull toward home.
+
+### `DiffIK.__init__(self, model)`
+
+_No docstring; see source for behaviour._
