@@ -26,3 +26,7 @@ Usage:
 ## `build_model()`
 
 Panda + table + cup + a marker showing the current target.
+
+## class `DiffIK`
+
+Damped least-squares differential IK with a null-space pull toward home.
