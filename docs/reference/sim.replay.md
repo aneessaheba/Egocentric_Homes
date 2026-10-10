@@ -34,3 +34,7 @@ Damped least-squares differential IK with a null-space pull toward home.
 ### `DiffIK.__init__(self, model)`
 
 _No docstring; see source for behaviour._
+
+### `DiffIK.step(self, data, target_pos, target_vel, target_quat, dt)`
+
+_No docstring; see source for behaviour._
