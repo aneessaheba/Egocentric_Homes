@@ -38,3 +38,7 @@ _No docstring; see source for behaviour._
 ### `DiffIK.step(self, data, target_pos, target_vel, target_quat, dt)`
 
 _No docstring; see source for behaviour._
+
+## `side_by_side(source, sim_rgb, palm_px, src_size, label)`
+
+Source frame (with the tracked palm marked) next to the simulation frame.
