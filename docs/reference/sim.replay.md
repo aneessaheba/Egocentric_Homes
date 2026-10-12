@@ -42,3 +42,7 @@ _No docstring; see source for behaviour._
 ## `side_by_side(source, sim_rgb, palm_px, src_size, label)`
 
 Source frame (with the tracked palm marked) next to the simulation frame.
+
+## `compress(path: Path)`
+
+Re-encode to H.264 if ffmpeg is installed; OpenCV's mp4v files are huge.
