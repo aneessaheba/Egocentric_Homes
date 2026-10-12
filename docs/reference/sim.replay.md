@@ -46,3 +46,7 @@ Source frame (with the tracked palm marked) next to the simulation frame.
 ## `compress(path: Path)`
 
 Re-encode to H.264 if ffmpeg is installed; OpenCV's mp4v files are huge.
+
+## `replay(clip: str, hand: str='right', video: bool=False)`
+
+_No docstring; see source for behaviour._
