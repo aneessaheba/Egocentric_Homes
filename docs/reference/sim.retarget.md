@@ -1,0 +1,33 @@
+# `sim.retarget`
+
+Source: [`sim/retarget.py`](../../sim/retarget.py)
+
+retarget.py
+───────────
+Turn one hand from an annotated egocentric clip into a robot end-effector
+trajectory: a 3D position target and a gripper opening for every frame.
+
+Steps:
+  1. Palm centre in pixels   — mean of WRIST, INDEX_MCP, PINKY_MCP.
+  2. Metric depth at the palm — median of a patch in the clip's depth PNG.
+  3. Unproject to the camera frame with a pinhole model.
+  4. Reject outliers, fill gaps, smooth. Depth is smoothed over about one
+     second because per-frame monocular depth flickers by several cm.
+  5. Rotate into the robot base frame and scale into the arm's workspace.
+  6. Gripper opening from the thumb-tip to index-tip distance.
+
+Assumptions (all are CLI flags, none are measured):
+  • The camera is treated as static. The clips have no camera pose, so head
+    motion is folded into the hand trajectory.
+  • Intrinsics are a pinhole with a guessed horizontal field of view.
+  • The head camera is pitched down by a guessed angle.
+  • Monocular depth has no reliable absolute scale (it puts the hand at
+    about 1.1 m from a head camera), so motion is rescaled to fit the
+    workspace. The result keeps the shape of the motion, not its true size.
+  • Only position and gripper are retargeted. Hand orientation is not.
+
+Input:   assets/processed/hand_pose/<clip>.json  (unified schema with "depth")
+Output:  assets/processed/sim/<clip>_<hand>_traj.npz
+
+Usage:
+  python sim/retarget.py WashingCup --hand right
