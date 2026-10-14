@@ -31,3 +31,7 @@ Output:  assets/processed/sim/<clip>_<hand>_traj.npz
 
 Usage:
   python sim/retarget.py WashingCup --hand right
+
+## `find_hand(frame: dict, side: str)`
+
+_No docstring; see source for behaviour._
