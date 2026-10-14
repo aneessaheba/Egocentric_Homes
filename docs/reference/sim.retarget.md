@@ -35,3 +35,7 @@ Usage:
 ## `find_hand(frame: dict, side: str)`
 
 _No docstring; see source for behaviour._
+
+## `patch_depth_m(depth_png: Path, px: float, py: float, radius: int, scale: float)`
+
+Median depth in metres over a square patch, ignoring empty pixels.
