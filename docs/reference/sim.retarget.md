@@ -43,3 +43,7 @@ Median depth in metres over a square patch, ignoring empty pixels.
 ## `extract_track(clip: dict, side: str, radius: int, min_conf: float)`
 
 Per-frame palm pixel, palm depth (m) and pinch ratio. NaN where missing.
+
+## `unproject(pix: np.ndarray, depth: np.ndarray, width: int, height: int, hfov_deg: float)`
+
+Pinhole unprojection to the camera frame (x right, y down, z forward).
