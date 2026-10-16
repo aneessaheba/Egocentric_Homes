@@ -58,3 +58,7 @@ Rotate camera-frame points into the robot base frame and fit the workspace.
 
 scale=None picks the largest uniform scale (at most 1) that puts the
 1st-99th percentile of the motion inside the workspace box.
+
+## `retarget(clip_name: str, side: str='right', hfov_deg: float=90.0, pitch_deg: float=40.0, scale=None, radius: int=12, min_conf: float=0.5, refresh: bool=False)`
+
+_No docstring; see source for behaviour._
