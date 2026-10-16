@@ -47,3 +47,7 @@ Per-frame palm pixel, palm depth (m) and pinch ratio. NaN where missing.
 ## `unproject(pix: np.ndarray, depth: np.ndarray, width: int, height: int, hfov_deg: float)`
 
 Pinhole unprojection to the camera frame (x right, y down, z forward).
+
+## `clean(series: np.ndarray, mad_k: float=4.0, med_win: int=5, sg_win: int=15)`
+
+Drop spikes, interpolate gaps, smooth. Works column-wise on (N, D).
