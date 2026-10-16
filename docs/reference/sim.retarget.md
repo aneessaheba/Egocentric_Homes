@@ -51,3 +51,10 @@ Pinhole unprojection to the camera frame (x right, y down, z forward).
 ## `clean(series: np.ndarray, mad_k: float=4.0, med_win: int=5, sg_win: int=15)`
 
 Drop spikes, interpolate gaps, smooth. Works column-wise on (N, D).
+
+## `camera_to_robot(pos_cam: np.ndarray, pitch_deg: float, scale)`
+
+Rotate camera-frame points into the robot base frame and fit the workspace.
+
+scale=None picks the largest uniform scale (at most 1) that puts the
+1st-99th percentile of the motion inside the workspace box.
