@@ -18,3 +18,7 @@ Usage:
 ## `ready_clips()`
 
 _No docstring; see source for behaviour._
+
+## `better_hand(data)`
+
+_No docstring; see source for behaviour._
