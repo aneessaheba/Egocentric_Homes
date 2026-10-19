@@ -14,3 +14,7 @@ assets/processed/sim/retarget_summary.json.
 Usage:
   python sim/retarget_all.py
   python sim/retarget_all.py --pitch 60
+
+## `ready_clips()`
+
+_No docstring; see source for behaviour._
