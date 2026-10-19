@@ -1,0 +1,27 @@
+# `sim.tasks`
+
+Source: [`sim/tasks.py`](../../sim/tasks.py)
+
+tasks.py
+────────
+Three language-specified household tasks for a Franka Panda in MuJoCo.
+
+Scene: a table with a red cup and a blue cup (each holding three beads), a
+plate and a bowl. Object positions and the target colour are randomised.
+
+  pick   "pick up the red cup"            cup held clear of the table
+  place  "put the blue cup on the plate"  cup upright on the plate, released
+  pour   "pour the red cup into the bowl" at least 2 of its 3 beads in the bowl
+
+The policy acts at 20 Hz. An action is five numbers in [-1, 1]:
+  [dx, dy, dz]  move the end-effector target (up to 2 cm per step)
+  roll          wrist roll target (tilts a held cup)
+  grip          > 0 open, <= 0 closed
+A differential IK controller turns the target into joint commands at 100 Hz.
+
+`ScriptedExpert` solves each task from simulator state and is used to
+generate demonstrations for behaviour cloning.
+
+Usage:
+  python sim/tasks.py --episodes 20            # expert success rate per task
+  python sim/tasks.py --video                  # one episode per task to mp4
