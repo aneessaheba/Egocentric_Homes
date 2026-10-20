@@ -29,3 +29,7 @@ Usage:
 ## `_ring(body, radius, height, n, thickness, rgba, z0=0.0, **kw)`
 
 Approximate a hollow cylinder wall with n thin boxes.
+
+## `build_model()`
+
+_No docstring; see source for behaviour._
