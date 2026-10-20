@@ -25,3 +25,7 @@ generate demonstrations for behaviour cloning.
 Usage:
   python sim/tasks.py --episodes 20            # expert success rate per task
   python sim/tasks.py --video                  # one episode per task to mp4
+
+## `_ring(body, radius, height, n, thickness, rgba, z0=0.0, **kw)`
+
+Approximate a hollow cylinder wall with n thin boxes.
