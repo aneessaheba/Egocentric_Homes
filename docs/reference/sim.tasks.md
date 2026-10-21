@@ -33,3 +33,7 @@ Approximate a hollow cylinder wall with n thin boxes.
 ## `build_model()`
 
 _No docstring; see source for behaviour._
+
+## `_quat(mat)`
+
+_No docstring; see source for behaviour._
