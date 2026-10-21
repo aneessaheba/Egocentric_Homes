@@ -37,3 +37,7 @@ _No docstring; see source for behaviour._
 ## `_quat(mat)`
 
 _No docstring; see source for behaviour._
+
+## `_roll_mat(roll)`
+
+_No docstring; see source for behaviour._
