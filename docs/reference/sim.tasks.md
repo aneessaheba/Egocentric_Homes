@@ -45,3 +45,7 @@ _No docstring; see source for behaviour._
 ## class `HouseholdEnv`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.__init__(self, seed=0)`
+
+_No docstring; see source for behaviour._
