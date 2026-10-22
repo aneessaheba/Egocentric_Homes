@@ -49,3 +49,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv.__init__(self, seed=0)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv._solve_start(self)`
+
+Joint configuration that puts the hand at START_POS in the side-grasp pose.
