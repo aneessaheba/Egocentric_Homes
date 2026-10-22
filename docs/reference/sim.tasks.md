@@ -53,3 +53,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv._solve_start(self)`
 
 Joint configuration that puts the hand at START_POS in the side-grasp pose.
+
+### `HouseholdEnv.reset(self, task=None, color=None)`
+
+_No docstring; see source for behaviour._
