@@ -65,3 +65,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv.finger_width(self)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.cup_pos(self, c)`
+
+_No docstring; see source for behaviour._
