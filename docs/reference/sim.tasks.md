@@ -69,3 +69,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv.cup_pos(self, c)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.cup_up(self, c)`
+
+_No docstring; see source for behaviour._
