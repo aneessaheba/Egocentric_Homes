@@ -77,3 +77,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv.bead_pos(self, c)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.plate_pos(self)`
+
+_No docstring; see source for behaviour._
