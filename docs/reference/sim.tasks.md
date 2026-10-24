@@ -81,3 +81,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv.plate_pos(self)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.bowl_pos(self)`
+
+_No docstring; see source for behaviour._
