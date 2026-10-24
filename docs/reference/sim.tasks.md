@@ -85,3 +85,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv.bowl_pos(self)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.roll(self)`
+
+_No docstring; see source for behaviour._
