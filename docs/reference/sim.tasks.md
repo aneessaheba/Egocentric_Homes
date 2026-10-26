@@ -93,3 +93,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv.beads_in_bowl(self, c)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.obs(self)`
+
+_No docstring; see source for behaviour._
