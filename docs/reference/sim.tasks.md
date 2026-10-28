@@ -97,3 +97,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv.obs(self)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv._control(self, target, target_vel)`
+
+_No docstring; see source for behaviour._
