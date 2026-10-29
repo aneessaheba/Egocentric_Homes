@@ -101,3 +101,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv._control(self, target, target_vel)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.step(self, action)`
+
+_No docstring; see source for behaviour._
