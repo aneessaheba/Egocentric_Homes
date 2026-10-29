@@ -109,3 +109,7 @@ _No docstring; see source for behaviour._
 ### `HouseholdEnv._goal_met(self)`
 
 _No docstring; see source for behaviour._
+
+### `HouseholdEnv.render(self)`
+
+_No docstring; see source for behaviour._
