@@ -125,3 +125,7 @@ _No docstring; see source for behaviour._
 ### `ScriptedExpert._toward(self, wp, roll=0.0, grip=1.0, tol=0.008)`
 
 _No docstring; see source for behaviour._
+
+### `ScriptedExpert.act(self)`
+
+_No docstring; see source for behaviour._
