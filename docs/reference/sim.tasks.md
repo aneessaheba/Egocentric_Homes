@@ -129,3 +129,7 @@ _No docstring; see source for behaviour._
 ### `ScriptedExpert.act(self)`
 
 _No docstring; see source for behaviour._
+
+## `run_expert(env, task, color=None, frames=None)`
+
+_No docstring; see source for behaviour._
