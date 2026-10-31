@@ -117,3 +117,7 @@ _No docstring; see source for behaviour._
 ## class `ScriptedExpert`
 
 Waypoint state machine that solves each task from simulator state.
+
+### `ScriptedExpert.__init__(self, env)`
+
+_No docstring; see source for behaviour._
