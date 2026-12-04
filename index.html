@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egocentric Homes — first-person household video to robot motion</title>
+<meta name="description" content="An open project that records first-person household activity, annotates it with hand pose, segmentation, depth and narration, and carries it into robot simulation: retargeting, a language-conditioned policy, and a LIBERO benchmark run.">
+<meta property="og:title" content="Egocentric Homes">
+<meta property="og:description" content="First-person household video, annotated and carried into robot simulation.">
+<meta property="og:image" content="assets/site/retarget.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f0e;
+    --surface: #141716;
+    --raised: #1b1f1d;
+    --line: #2a2f2c;
+    --ink: #eceae3;
+    --muted: #a3a79f;
+    --faint: #6f746d;
+    --human: #e8702a;      /* the person in the video */
+    --robot: #2fa3b8;      /* the simulated arm */
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --wrap: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+
+  /* ── Navigation ─────────────────────────────── */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .mark { font: 600 17px/1 var(--display); letter-spacing: -0.01em; text-decoration: none; }
+  .mark span { color: var(--human); }
+  .nav nav { display: flex; gap: 26px; align-items: center; }
+  .nav nav a { font: 500 13px/1 var(--mono); color: var(--muted); text-decoration: none; letter-spacing: 0.02em; }
+  .nav nav a:hover { color: var(--ink); }
+  .nav nav a.gh { color: var(--ink); border: 1px solid var(--line); padding: 9px 13px; border-radius: 999px; }
+  .nav nav a.gh:hover { border-color: var(--muted); }
+
+  /* ── Hero ───────────────────────────────────── */
+  .hero { padding: 84px 0 0; }
+  .eyebrow { font: 500 12.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow b { color: var(--human); font-weight: 500; }
+  h1 {
+    font: 700 clamp(42px, 6.6vw, 92px)/0.98 var(--display);
+    letter-spacing: -0.035em; margin: 22px 0 0; max-width: 17ch; text-wrap: balance;
+  }
+  h1 .h { color: var(--human); }
+  h1 .r { color: var(--robot); }
+  .lede { max-width: 58ch; margin: 30px 0 0; font-size: 19px; color: var(--muted); }
+  .lede strong { color: var(--ink); font-weight: 500; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+  .btn {
+    font: 500 14px/1 var(--mono); text-decoration: none; padding: 15px 20px; border-radius: 999px;
+    border: 1px solid var(--line); transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.solid:hover { background: #fff; }
+
+  .stage { margin-top: 64px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #000; }
+  .stage video { width: 100%; height: auto; aspect-ratio: 1280 / 412; object-fit: cover; }
+  .stage-bar {
+    display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: var(--surface);
+    font: 500 12.5px/1.4 var(--mono); color: var(--muted);
+  }
+  .stage-bar div { padding: 14px 20px; display: flex; gap: 10px; align-items: center; }
+  .stage-bar div + div { border-left: 1px solid var(--line); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .dot.h { background: var(--human); } .dot.r { background: var(--robot); }
+
+  /* ── Figures strip ──────────────────────────── */
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .figures > div { padding: 30px 24px 28px 0; }
+  .figures > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .figures .n { font: 600 clamp(34px, 4.2vw, 54px)/1 var(--display); letter-spacing: -0.03em; }
+  .figures .n small { font-size: 0.45em; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .figures .l { margin-top: 12px; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+
+  /* ── Sections ───────────────────────────────── */
+  section { padding: 120px 0 0; }
+  .head { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; }
+  .num { font: 500 12.5px/1 var(--mono); letter-spacing: 0.14em; color: var(--faint); padding-top: 14px; text-transform: uppercase; }
+  h2 { font: 600 clamp(32px, 4.3vw, 56px)/1.03 var(--display); letter-spacing: -0.03em; margin: 0; max-width: 18ch; text-wrap: balance; }
+  .intro { margin: 22px 0 0; max-width: 62ch; color: var(--muted); }
+  .intro strong, .intro code { color: var(--ink); font-weight: 500; }
+  code { font: 500 0.88em var(--mono); background: var(--raised); padding: 2px 6px; border-radius: 5px; }
+  .body { margin: 52px 0 0 170px; }
+
+  /* Clip wall */
+  .clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .clip { position: relative; border-radius: 10px; overflow: hidden; background: var(--surface); aspect-ratio: 16 / 9; margin: 0; }
+  .clip video { width: 100%; height: 100%; object-fit: cover; }
+  .clip figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px;
+    font: 500 12px/1.2 var(--mono); color: #fff;
+    background: linear-gradient(transparent, rgba(0,0,0,.72));
+  }
+
+  /* Pipeline */
+  .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .stg { background: var(--surface); padding: 24px 22px 26px; }
+  .stg .k { font: 500 12px/1 var(--mono); color: var(--faint); letter-spacing: 0.1em; }
+  .stg h3 { font: 600 21px/1.15 var(--display); letter-spacing: -0.015em; margin: 14px 0 8px; }
+  .stg p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .stg .m { margin-top: 14px; font: 500 12px/1.4 var(--mono); color: var(--ink); }
+  .samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); padding: 0 16px 12px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.v, th.v { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; white-space: nowrap; }
+  td.v { font-family: var(--mono); font-size: 14px; }
+  td span { color: var(--muted); }
+  .cover { margin-top: 44px; }
+  .sub { font: 600 21px/1.2 var(--display); letter-spacing: -0.015em; margin: 0 0 18px; }
+
+  /* Two-column feature */
+  .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: start; }
+  .frame { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #000; }
+  .frame video { width: 100%; height: auto; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 8px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; color: var(--muted); }
+  .steps li:first-child { padding-top: 0; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font: 500 12px/1.9 var(--mono); color: var(--faint); }
+  .steps b { color: var(--ink); font-weight: 500; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 44px; }
+  .metrics div { background: var(--surface); padding: 22px; }
+  .metrics .n { font: 600 34px/1 var(--display); letter-spacing: -0.025em; }
+  .metrics .n small { font-size: 0.5em; color: var(--muted); font-weight: 500; margin-left: 3px; }
+  .metrics .l { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+
+  /* Chart */
+  .chart { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 26px 26px 22px; }
+  .chart h3 { font: 600 19px/1.25 var(--display); letter-spacing: -0.01em; margin: 0; }
+  .chart .note { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+  .legend { display: flex; gap: 20px; margin: 18px 0 6px; font: 500 12.5px/1 var(--mono); color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { width: 11px; height: 11px; border-radius: 3px; }
+  .rows { margin-top: 10px; }
+  .row { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+  .row .name { font: 500 13.5px/1.2 var(--mono); color: var(--ink); }
+  .bars { display: grid; gap: 2px; position: relative; }
+  .bar { display: grid; grid-template-columns: 1fr 52px; align-items: center; gap: 10px; }
+  .track { height: 13px; position: relative; }
+  .fill { height: 100%; border-radius: 0 4px 4px 0; width: 0; transition: width .9s cubic-bezier(.2,.7,.2,1); }
+  .in .fill { width: var(--w); }
+  .bar .val { font: 500 12.5px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+  .bar:hover .track { outline: 1px solid var(--line); outline-offset: 3px; border-radius: 2px; }
+  .axis { display: grid; grid-template-columns: 92px 1fr 52px; gap: 12px; font: 400 11.5px/1 var(--mono); color: var(--faint); padding-top: 8px; border-top: 1px solid var(--line); }
+  .axis div { display: flex; justify-content: space-between; grid-column: 2; }
+
+  .ablate { margin-top: 26px; }
+  .callout { margin-top: 26px; padding: 18px 20px; border-left: 2px solid var(--human); background: var(--surface); border-radius: 0 10px 10px 0; font-size: 15px; color: var(--muted); }
+  .callout b { color: var(--ink); font-weight: 500; }
+
+  /* Limits */
+  .limits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 44px; }
+  .limits div { padding: 20px 0; border-top: 1px solid var(--line); }
+  .limits h3 { font: 600 18px/1.25 var(--display); margin: 0 0 6px; letter-spacing: -0.01em; }
+  .limits p { margin: 0; font-size: 15px; color: var(--muted); }
+
+  footer { margin-top: 130px; border-top: 1px solid var(--line); padding: 38px 0 60px; font: 400 13px/1.6 var(--mono); color: var(--faint); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 940px) {
+    .head { grid-template-columns: 1fr; gap: 14px; } .num { padding-top: 0; }
+    .body { margin-left: 0; }
+    .split { grid-template-columns: 1fr; }
+    .clips { grid-template-columns: repeat(2, 1fr); }
+    .stages, .samples { grid-template-columns: 1fr; }
+    .figures, .metrics { grid-template-columns: repeat(2, 1fr); }
+    .figures > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .figures > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .limits { grid-template-columns: 1fr; }
+    .nav nav a:not(.gh) { display: none; }
+    section { padding-top: 88px; }
+    .stage video { aspect-ratio: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">egocentric<span>/</span>homes</a>
+    <nav>
+      <a href="#dataset">Dataset</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#retarget">Retargeting</a>
+      <a href="#policy">Policy</a>
+      <a href="#limits">Limits</a>
+      <a class="gh" href="https://github.com/aneessaheba/Egocentric_Homes">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow"><b>●</b>&nbsp; Open embodied AI project</p>
+    <h1>From a <span class="h">human hand</span> at the sink to a <span class="r">robot arm</span> in simulation.</h1>
+    <p class="lede">Egocentric Homes records everyday household tasks from a head-mounted camera, annotates every frame with <strong>hand pose, segmentation, metric depth and spoken narration</strong>, and then carries that data into robotics: retargeting the hand onto a simulated Franka arm and training a policy that follows language instructions.</p>
+    <div class="cta">
+      <a class="btn solid" href="#retarget">See the retargeting</a>
+      <a class="btn" href="https://github.com/aneessaheba/Egocentric_Homes">Read the code ↗</a>
+    </div>
+
+    <div class="stage">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/site/retarget.jpg">
+        <source src="assets/site/retarget.mp4" type="video/mp4">
+      </video>
+      <div class="stage-bar">
+        <div><i class="dot h"></i>Source clip: washing a cup, tracked palm marked</div>
+        <div><i class="dot r"></i>Franka Panda in MuJoCo following the same hand, live tracking error shown</div>
+      </div>
+    </div>
+
+    <div class="figures">
+      <div><div class="n">21</div><div class="l">first-person clips of household tasks, recorded in 4K</div></div>
+      <div><div class="n">6</div><div class="l">annotation stages run on each clip by one command</div></div>
+      <div><div class="n">6.6<small>mm</small></div><div class="l">mean error when the simulated arm tracks a retargeted hand</div></div>
+      <div><div class="n">94<small>%</small></div><div class="l">task success for the language-conditioned policy on unseen phrasings</div></div>
+    </div>
+  </div>
+
+  <!-- ───────────── Dataset ───────────── -->
+  <section id="dataset">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num">01 — Dataset</div>
+        <div>
+          <h2>Ordinary chores, seen from where the hands are.</h2>
+          <p class="intro">Each clip is one continuous household task filmed from a head-mounted action camera: washing up, folding laundry, making tea, sweeping. The collection is small and still growing: <strong>21 clips, about 21 minutes, 37,500 frames</strong> across 18 activities.</p>
+        </div>
+      </div>
+      <div class="body">
+        <div class="clips" id="clips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Pipeline ───────────── -->
+  <section id="pipeline">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num">02 — Pipeline</div>
+        <div>
+          <h2>Six stages between raw video and usable data.</h2>
+          <p class="intro">One command, <code>python pipeline/run_pipeline.py</code>, runs a clip through every stage and writes a single combined annotation file. Clips that score under 60 on the quality gate are set aside, never deleted.</p>
+        </div>
+      </div>
+      <div class="body">
+        <div class="stages reveal">
+          <div class="stg"><div class="k">01</div><h3>Hand pose</h3><p>21 keypoints per hand on every frame, with left and right labels corrected when the detector confuses them.</p><div class="m">MediaPipe Hand Landmarker</div></div>
+          <div class="stg"><div class="k">02</div><h3>Arm pose</h3><p>Shoulder, elbow and wrist tracks, smoothed over time to survive fast motion.</p><div class="m">YOLOv8n-pose</div></div>
+          <div class="stg"><div class="k">03</div><h3>Segmentation</h3><p>Masks for hands and the objects they touch, prompted by the hand boxes from stage one.</p><div class="m">SAM 2.1 Hiera-Tiny</div></div>
+          <div class="stg"><div class="k">04</div><h3>Metric depth</h3><p>A depth map in metres for every frame, saved as 16-bit PNG and pixel-aligned with the masks.</p><div class="m">Depth Anything V2 Metric Indoor</div></div>
+          <div class="stg"><div class="k">05</div><h3>Narration</h3><p>The person describes what they are doing while they do it. Speech is transcribed and aligned to frames.</p><div class="m">Whisper base</div></div>
+          <div class="stg"><div class="k">06</div><h3>Quality gate</h3><p>Blur, lighting, contrast, hand visibility and motion are scored from 0 to 100 before a clip is accepted.</p><div class="m">OpenCV + MediaPipe</div></div>
+        </div>
+        <div class="samples">
+          <figure class="clip"><video data-src="assets/videos/web/chopping_onion_tracked.mp4" muted loop playsinline preload="none"></video><figcaption>Hand and arm tracking</figcaption></figure>
+          <figure class="clip"><video data-src="assets/videos/web/WashingCup_segmented.mp4" muted loop playsinline preload="none"></video><figcaption>Hand and object masks</figcaption></figure>
+          <figure class="clip"><video data-src="assets/videos/web/washing_clothes_subtitled.mp4" muted loop playsinline preload="none"></video><figcaption>Aligned narration</figcaption></figure>
+        </div>
+
+        <div class="cover reveal">
+          <h3 class="sub">What has been annotated so far</h3>
+          <table>
+            <thead><tr><th>Layer</th><th>Output</th><th class="v">Clips done</th></tr></thead>
+            <tbody>
+              <tr><td>Raw video</td><td><span>4K, 30 fps, MP4</span></td><td class="v">21</td></tr>
+              <tr><td>Hand pose</td><td><span>Keypoints JSON per frame</span></td><td class="v">6</td></tr>
+              <tr><td>Arm pose</td><td><span>Joint tracks JSON</span></td><td class="v">3</td></tr>
+              <tr><td>Narration</td><td><span>Timestamped JSON and SRT</span></td><td class="v">3</td></tr>
+              <tr><td>Segmentation</td><td><span>Binary PNG masks</span></td><td class="v">1</td></tr>
+              <tr><td>Metric depth</td><td><span>16-bit PNG, millimetres</span></td><td class="v">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Retargeting ───────────── -->
+  <section id="retarget">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num">03 — Retargeting</div>
+        <div>
+          <h2>The hand's path becomes the robot's target.</h2>
+          <p class="intro">The video at the top of this page is the result: 76 seconds of a person washing a cup, replayed by a simulated <strong>Franka Panda</strong> in MuJoCo. Nothing is keyframed. The arm is driven closed-loop from the pipeline's own outputs.</p>
+        </div>
+      </div>
+      <div class="body">
+        <div class="split reveal">
+          <ol class="steps">
+            <li><div><b>Locate the palm.</b> The centre of the wrist and two knuckles, in pixels, from the hand pose stage.</div></li>
+            <li><div><b>Read its depth.</b> The median of a small patch in that frame's metric depth map.</div></li>
+            <li><div><b>Lift to 3D.</b> Unproject through a pinhole camera model into the camera frame.</div></li>
+            <li><div><b>Clean the track.</b> Reject spikes, fill gaps, and smooth depth over about a second, since single-frame depth flickers by centimetres.</div></li>
+            <li><div><b>Fit the workspace.</b> Rotate into the robot's base frame and scale so every target is reachable.</div></li>
+            <li><div><b>Track it.</b> Damped least-squares differential inverse kinematics with velocity feedforward, at 100 Hz. Finger pinch drives the gripper.</div></li>
+          </ol>
+          <div>
+            <h3 class="sub">Tracking accuracy, one 76 s clip</h3>
+            <table>
+              <tbody>
+                <tr><td>Mean end-effector error</td><td class="v">6.6 mm</td></tr>
+                <tr><td>95th percentile error</td><td class="v">18.2 mm</td></tr>
+                <tr><td>Worst case</td><td class="v">65.1 mm</td></tr>
+                <tr><td>Steps within 10 mm of target</td><td class="v">83.4%</td></tr>
+                <tr><td>Frames with usable hand and depth</td><td class="v">81.6%</td></tr>
+                <tr><td>Time at a joint limit</td><td class="v">0%</td></tr>
+              </tbody>
+            </table>
+            <p class="callout"><b>Shape, not size.</b> Monocular depth places the hand about twice as far away as it really is, so the motion is scaled to 0.23× to fit the arm. The robot reproduces the form of the movement, not its true dimensions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Policy ───────────── -->
+  <section id="policy">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num">04 — Policy</div>
+        <div>
+          <h2>Tell it which cup, and what to do with it.</h2>
+          <p class="intro">Three household tasks in MuJoCo, each with a measurable goal: <strong>pick up</strong> a cup, <strong>place</strong> it on a plate, or <strong>pour</strong> its beads into a bowl. There is a red cup and a blue cup, positions are randomised, and the instruction is the only thing that says which task and which cup.</p>
+        </div>
+      </div>
+      <div class="body">
+        <div class="split reveal">
+          <div class="frame">
+            <video data-src="assets/site/policy.mp4" muted loop playsinline preload="none" poster="assets/site/policy.jpg"></video>
+          </div>
+          <ol class="steps">
+            <li><div><b>Demonstrations.</b> 600 successful episodes from a scripted expert, with noise injected so the data includes recoveries.</div></li>
+            <li><div><b>Language.</b> Each instruction is embedded by a frozen MiniLM sentence encoder. Six phrasings per task are used for training.</div></li>
+            <li><div><b>Policy.</b> A small network maps simulator state plus the instruction embedding to an end-effector move, wrist roll and gripper command, 20 times a second.</div></li>
+            <li><div><b>Test.</b> Run closed-loop in the simulator on new layouts, including three phrasings per task it never saw, such as “dump the red cup into the bowl”.</div></li>
+          </ol>
+        </div>
+
+        <div class="split reveal" style="margin-top:44px">
+          <div class="chart" id="chart">
+            <h3>Task success rate, closed-loop in simulation</h3>
+            <p class="note">100 episodes per bar, randomised layouts. Higher is better.</p>
+            <div class="legend">
+              <span><i class="sw" style="background:var(--human)"></i>Phrasings seen in training</span>
+              <span><i class="sw" style="background:var(--robot)"></i>Held-out phrasings</span>
+            </div>
+            <div class="rows" id="rows"></div>
+            <div class="axis"><div><span>0%</span><span>50%</span><span>100%</span></div></div>
+          </div>
+          <div class="ablate">
+            <h3 class="sub">Is it really reading the instruction?</h3>
+            <table>
+              <thead><tr><th>Instruction given</th><th class="v">Mean success</th></tr></thead>
+              <tbody>
+                <tr><td>Correct, seen phrasing</td><td class="v">94.7%</td></tr>
+                <tr><td>Correct, held-out phrasing</td><td class="v">94.3%</td></tr>
+                <tr><td>Names the wrong cup colour</td><td class="v">0.0%</td></tr>
+                <tr><td>No instruction at all</td><td class="v">0.3%</td></tr>
+              </tbody>
+            </table>
+            <p class="callout"><b>Yes.</b> Same scenes, same goal. Change only the words and success collapses, because the policy goes for the cup it was told about. For reference, the scripted expert itself succeeds on 100%, 100% and 95% of pick, place and pour.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARK-SECTION -->
+
+  <!-- ───────────── Limits ───────────── -->
+  <section id="limits">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num" id="limits-num">05 — Limits</div>
+        <div>
+          <h2>What this does not show yet.</h2>
+          <p class="intro">This is a student research project, and the numbers above are narrower than they might look. These are the gaps that matter.</p>
+        </div>
+      </div>
+      <div class="body">
+        <div class="limits reveal">
+          <div><h3>The dataset is small</h3><p>21 clips from one camera wearer. Only one clip has been through every annotation stage, so the retargeting result rests on that single clip.</p></div>
+          <div><h3>The camera is assumed still</h3><p>There is no camera pose, so head motion leaks into the hand trajectory. Field of view and camera pitch are estimates, not calibration.</p></div>
+          <div><h3>The robot copies motion, not manipulation</h3><p>Retargeting follows hand position and grip opening. It does not copy hand orientation or act on the objects in the video.</p></div>
+          <div><h3>The policy sees state, not pixels</h3><p>The language-conditioned policy reads object positions from the simulator. It learned from a scripted expert, not from the human video.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Egocentric Homes · code and sample data on <a href="https://github.com/aneessaheba/Egocentric_Homes">GitHub</a></div>
+    <div>Built with MuJoCo, MediaPipe, SAM 2.1, Depth Anything V2 and Whisper</div>
+  </div>
+</footer>
+
+<script>
+  // Clip wall
+  const CLIPS = [
+    ["washing_cup", "washing a cup"], ["cutting_banana", "cutting a banana"],
+    ["folding_clothes", "folding clothes"], ["making_tea", "making tea"],
+    ["mopping", "mopping"], ["sweeping", "sweeping"],
+    ["arranging_shoes", "arranging shoes"], ["pouring_water", "pouring water"],
+    ["milk_from_fridge", "taking milk from the fridge"], ["coffee_cupboard", "getting coffee from the cupboard"],
+    ["organising_clothes", "organising clothes"], ["throwing_trash", "throwing out trash"],
+    ["washing_clothes", "loading the washer"], ["washing_whisk", "washing a whisk"],
+    ["milk_in_fridge", "putting milk away"], ["trash", "taking out the trash"],
+  ];
+  document.getElementById("clips").innerHTML = CLIPS.map(([file, label]) =>
+    `<figure class="clip"><video data-src="assets/videos/web/${file}.mp4" muted loop playsinline preload="none" aria-label="${label}"></video><figcaption>${label}</figcaption></figure>`
+  ).join("");
+
+  // Success-rate chart: [task, seen %, held-out %]
+  const RESULTS = [["Pick", 99, 99], ["Place", 97, 96], ["Pour", 88, 88]];
+  document.getElementById("rows").innerHTML = RESULTS.map(([task, seen, held]) => `
+    <div class="row">
+      <div class="name">${task}</div>
+      <div class="bars">
+        <div class="bar" title="${task}, seen phrasings: ${seen}% of 100 episodes"><div class="track"><div class="fill" style="--w:${seen}%;background:var(--human)"></div></div><div class="val">${seen}%</div></div>
+        <div class="bar" title="${task}, held-out phrasings: ${held}% of 100 episodes"><div class="track"><div class="fill" style="--w:${held}%;background:var(--robot)"></div></div><div class="val">${held}%</div></div>
+      </div>
+    </div>`).join("");
+
+  // Load and play videos only while they are on screen.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const videos = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        if (still) v.controls = true; else v.play().catch(() => {});
+      } else if (v.src) {
+        v.pause();
+      }
+    }
+  }, { rootMargin: "200px" });
+  document.querySelectorAll("video[data-src]").forEach(v => videos.observe(v));
+
+  const reveal = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal, .chart").forEach(el => reveal.observe(el));
+</script>
+</body>
+</html>
