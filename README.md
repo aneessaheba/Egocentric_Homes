@@ -19,11 +19,11 @@ Egocentric RGB footage of household activities from a head-mounted action camera
 
 | Metric | Value |
 |---|---|
-| Clips | 21 |
-| Duration | about 21 minutes |
-| Frames | 37,500 |
+| Clips | 19 |
+| Duration | about 19 minutes |
+| Frames | 34,650 |
 | Resolution | 4K, 30 fps |
-| Activities | 18 |
+| Activities | 17 |
 
 Annotation coverage so far: hand pose on 6 clips, arm pose on 3, narration on 3, segmentation and metric depth on 1 (`WashingCup`, the only clip run through every stage).
 
