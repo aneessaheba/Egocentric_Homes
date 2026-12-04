@@ -27,6 +27,8 @@ Egocentric RGB footage of household activities from a head-mounted action camera
 
 Annotation coverage so far: hand pose on 6 clips, arm pose on 3, narration on 3, segmentation and metric depth on 1 (`WashingCup`, the only clip run through every stage).
 
+**Sample pack:** one fully annotated 18-second excerpt (video, hand pose, masks, depth) is available from the [v0.1-sample release](https://github.com/aneessaheba/Egocentric_Homes/releases/tag/v0.1-sample). For the full dataset or commercial use, get in touch at the address above.
+
 Example activities: washing a cup, cutting a banana, folding clothes, making tea, mopping, sweeping, arranging shoes, pouring water, and more.
 
 ---
@@ -235,6 +237,21 @@ Egocentric_Homes/
 │   ├── grid/              # GIF thumbnails for README
 │   └── platform-preview.png
 └── index.html             # Project page
+```
+
+---
+
+## Licence and citation
+
+Code is released under the [MIT licence](LICENSE). Data (clips, annotations, sample packs) is released under [CC BY-NC 4.0](LICENSE-DATA.md). Third-party models keep their own licences, listed in the model table above.
+
+```bibtex
+@misc{egocentrichomes2026,
+  title        = {Egocentric Homes: First-Person Household Activity Data with an Open Annotation Pipeline},
+  author       = {Saheba, Anees},
+  year         = {2026},
+  howpublished = {\url{https://github.com/aneessaheba/Egocentric_Homes}}
+}
 ```
 
 ---
