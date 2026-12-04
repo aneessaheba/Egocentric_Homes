@@ -1,5 +1,6 @@
 # ── Website / frontend (not part of the public dataset repo) ─────
 *.html
+!/index.html
 js/
 css/
 
@@ -40,3 +41,11 @@ assets/processed/*.mp4
 assets/videos/*.jpg
 pose_debug.jpg
 pose_output.png
+
+# ── Simulation (sim/) ─────────────────────────────────────────────
+sim/third_party/
+assets/processed/sim/
+
+# ── Local raw footage and the old prototype (large, not for git) ──
+DataVedios/
+ego_dataset/
