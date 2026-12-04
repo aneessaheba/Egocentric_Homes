@@ -153,6 +153,18 @@ Success rate over 100 episodes per task:
 
 The scripted expert itself succeeds on 100%, 100% and 95% of pick, place and pour. The policy reads object positions from the simulator, not images, and it learns from the scripted expert, not from the human video.
 
+
+### LIBERO-Spatial benchmark
+
+`sim/libero_bc.py` trains an image-based version of the policy (ResNet-18 on two cameras, robot state, MiniLM instruction embedding, 10-step action chunks) on the 432 LIBERO-Spatial demonstrations, and evaluates it closed-loop. It is compared with the public SmolVLA LIBERO checkpoint run through `lerobot-eval`.
+
+| Policy | Trained on | Success (100 episodes) |
+|---|---|---|
+| Ours (ResNet-18 BC, 10 epochs) | LIBERO-Spatial only | 90% |
+| SmolVLA (`HuggingFaceVLA/smolvla_libero`) | All four LIBERO suites | 70% |
+
+Protocol: 10 tasks, 10 episodes each from the benchmark's initial states, 280-step limit, one seed, on an Apple M4. SmolVLA was run with `n_action_steps=10` (its default is 1) to make the run tractable, and it is a generalist covering 40 tasks, so this is not a like-for-like ranking. Both environments are set up by `sim/setup_libero.sh`.
+
 ---
 
 ## Quick Start

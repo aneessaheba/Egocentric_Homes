@@ -505,7 +505,7 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
         <div class="num">05 — Baselines</div>
         <div>
           <h2>What the data can already do for a robot.</h2>
-          <p class="intro">Two baselines ship with the repository, both in <strong>MuJoCo</strong> with a Franka Panda arm: replaying a human hand trajectory on the robot, and a policy that carries out household instructions.</p>
+          <p class="intro">Three results ship with the repository, all in <strong>MuJoCo</strong> with a Franka Panda arm: replaying a human hand trajectory on the robot, a policy that carries out household instructions, and a run on the public LIBERO benchmark.</p>
         </div>
       </div>
       <div class="body">
@@ -571,7 +571,42 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
             <p class="callout"><b>It follows the words.</b> Same scenes, same goal: change only the instruction and success collapses, because the policy goes for the cup it was told about.</p>
           </div>
         </div>
-        <!-- BENCHMARK -->
+
+        <h3 class="sub reveal" style="margin-top:72px">Public benchmark: LIBERO-Spatial</h3>
+        <div class="split reveal">
+          <div>
+            <p class="intro" style="margin-top:0">To place the approach on a benchmark others report on, an image-based version of the policy was trained on the <strong>LIBERO-Spatial</strong> demonstrations and run against <strong>SmolVLA</strong>, a pretrained vision-language-action model, on the same ten tasks.</p>
+            <ol class="steps" style="margin-top:22px">
+              <li><div><b>Ours.</b> ResNet-18 on two cameras, robot state and a MiniLM instruction embedding, trained for 10 epochs on 432 demonstrations from this suite only.</div></li>
+              <li><div><b>SmolVLA.</b> The public LIBERO checkpoint, a generalist trained across all four LIBERO suites, run with 10 actions executed per prediction.</div></li>
+              <li><div><b>Protocol.</b> 10 episodes per task from the benchmark's initial states, 280-step limit, one seed.</div></li>
+            </ol>
+            <div class="metrics" style="grid-template-columns:1fr 1fr;margin-top:26px">
+              <div><div class="n">90<small>%</small></div><div class="l">Ours, trained on this suite</div></div>
+              <div><div class="n">70<small>%</small></div><div class="l">SmolVLA, generalist checkpoint</div></div>
+            </div>
+          </div>
+          <div>
+            <table>
+              <thead><tr><th>Task: pick up the black bowl…</th><th class="v">Ours</th><th class="v">&nbsp;&nbsp;SmolVLA</th></tr></thead>
+              <tbody>
+                <tr><td>Bowl between the plate and the ramekin</td><td class="v">10/10</td><td class="v">8/10</td></tr>
+                <tr><td>Bowl next to the ramekin</td><td class="v">9/10</td><td class="v">8/10</td></tr>
+                <tr><td>Bowl from table center</td><td class="v">10/10</td><td class="v">8/10</td></tr>
+                <tr><td>Bowl on the cookie box</td><td class="v">10/10</td><td class="v">5/10</td></tr>
+                <tr><td>Bowl in the top drawer of the cabinet</td><td class="v">9/10</td><td class="v">7/10</td></tr>
+                <tr><td>Bowl on the ramekin</td><td class="v">4/10</td><td class="v">4/10</td></tr>
+                <tr><td>Bowl next to the cookie box</td><td class="v">10/10</td><td class="v">6/10</td></tr>
+                <tr><td>Bowl on the stove</td><td class="v">10/10</td><td class="v">7/10</td></tr>
+                <tr><td>Bowl next to the plate</td><td class="v">8/10</td><td class="v">9/10</td></tr>
+                <tr><td>Bowl on the wooden cabinet</td><td class="v">10/10</td><td class="v">8/10</td></tr>
+                <tr><td><b style="font-weight:600">All tasks</b></td><td class="v">90%</td><td class="v">70%</td></tr>
+              </tbody>
+            </table>
+            <p class="lic">A specialist against a generalist, so not a like-for-like ranking: SmolVLA covers 40 tasks with one model and was run off its default action setting.</p>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
