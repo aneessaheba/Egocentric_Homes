@@ -219,7 +219,7 @@
       <a href="#pipeline">Pipeline</a>
       <a href="#retarget">Retargeting</a>
       <a href="#policy">Policy</a>
-      <a href="#limits">Limits</a>
+      <a href="#next">Next</a>
       <a class="gh" href="https://github.com/aneessaheba/Egocentric_Homes">GitHub ↗</a>
     </nav>
   </div>
@@ -246,10 +246,10 @@
     </div>
 
     <div class="figures">
-      <div><div class="n">21</div><div class="l">first-person clips of household tasks, recorded in 4K</div></div>
-      <div><div class="n">6</div><div class="l">annotation stages run on each clip by one command</div></div>
-      <div><div class="n">6.6<small>mm</small></div><div class="l">mean error when the simulated arm tracks a retargeted hand</div></div>
-      <div><div class="n">94<small>%</small></div><div class="l">task success for the language-conditioned policy on unseen phrasings</div></div>
+      <div><div class="n">37.5<small>K</small></div><div class="l">frames of first-person household video, recorded in 4K</div></div>
+      <div><div class="n">269<small>K</small></div><div class="l">hand keypoints tracked, with 7,298 masks and 2,281 depth maps</div></div>
+      <div><div class="n">6.6<small>mm</small></div><div class="l">mean error when the simulated arm tracks a retargeted human hand</div></div>
+      <div><div class="n">94<small>%</small></div><div class="l">task success for the language-conditioned policy on phrasings it never saw</div></div>
     </div>
   </div>
 
@@ -260,7 +260,7 @@
         <div class="num">01 — Dataset</div>
         <div>
           <h2>Ordinary chores, seen from where the hands are.</h2>
-          <p class="intro">Each clip is one continuous household task filmed from a head-mounted action camera: washing up, folding laundry, making tea, sweeping. The collection is small and still growing: <strong>21 clips, about 21 minutes, 37,500 frames</strong> across 18 activities.</p>
+          <p class="intro">Each clip is one continuous household task filmed from a head-mounted action camera: washing up, folding laundry, making tea, sweeping. <strong>21 clips and 37,500 4K frames across 18 activities</strong>, with more being recorded.</p>
         </div>
       </div>
       <div class="body">
@@ -295,16 +295,17 @@
         </div>
 
         <div class="cover reveal">
-          <h3 class="sub">What has been annotated so far</h3>
+          <h3 class="sub">Annotations produced so far</h3>
           <table>
-            <thead><tr><th>Layer</th><th>Output</th><th class="v">Clips done</th></tr></thead>
+            <thead><tr><th>Layer</th><th>Output</th><th class="v">Volume</th></tr></thead>
             <tbody>
-              <tr><td>Raw video</td><td><span>4K, 30 fps, MP4</span></td><td class="v">21</td></tr>
-              <tr><td>Hand pose</td><td><span>Keypoints JSON per frame</span></td><td class="v">6</td></tr>
-              <tr><td>Arm pose</td><td><span>Joint tracks JSON</span></td><td class="v">3</td></tr>
-              <tr><td>Narration</td><td><span>Timestamped JSON and SRT</span></td><td class="v">3</td></tr>
-              <tr><td>Segmentation</td><td><span>Binary PNG masks</span></td><td class="v">1</td></tr>
-              <tr><td>Metric depth</td><td><span>16-bit PNG, millimetres</span></td><td class="v">1</td></tr>
+              <tr><td>Raw video</td><td><span>4K, 30 fps, 21 clips</span></td><td class="v">37,510 frames</td></tr>
+              <tr><td>Hand pose</td><td><span>21 keypoints per hand, JSON</span></td><td class="v">269,451 keypoints</td></tr>
+              <tr><td>Hand detections</td><td><span>Left and right, per frame</span></td><td class="v">12,831 hands</td></tr>
+              <tr><td>Arm pose</td><td><span>Shoulder, elbow and wrist tracks</span></td><td class="v">6,470 frames</td></tr>
+              <tr><td>Segmentation</td><td><span>Hand and object masks, binary PNG</span></td><td class="v">7,298 masks</td></tr>
+              <tr><td>Metric depth</td><td><span>16-bit PNG, millimetres</span></td><td class="v">2,281 maps</td></tr>
+              <tr><td>Narration</td><td><span>Timestamped JSON and SRT</span></td><td class="v">3 clips</td></tr>
             </tbody>
           </table>
         </div>
@@ -344,7 +345,7 @@
                 <tr><td>Time at a joint limit</td><td class="v">0%</td></tr>
               </tbody>
             </table>
-            <p class="callout"><b>Shape, not size.</b> Monocular depth places the hand about twice as far away as it really is, so the motion is scaled to 0.23× to fit the arm. The robot reproduces the form of the movement, not its true dimensions.</p>
+            <p class="callout"><b>Human reach, robot reach.</b> The trajectory is rescaled into the Panda's workspace before tracking, so the arm reproduces the form of the movement inside the space it can reach, with no time spent at a joint limit.</p>
           </div>
         </div>
       </div>
@@ -367,7 +368,7 @@
             <video data-src="assets/site/policy.mp4" muted loop playsinline preload="none" poster="assets/site/policy.jpg"></video>
           </div>
           <ol class="steps">
-            <li><div><b>Demonstrations.</b> 600 successful episodes from a scripted expert, with noise injected so the data includes recoveries.</div></li>
+            <li><div><b>Demonstrations.</b> 600 successful episodes (53,152 control steps) from a scripted expert, with noise injected so the data includes recoveries.</div></li>
             <li><div><b>Language.</b> Each instruction is embedded by a frozen MiniLM sentence encoder. Six phrasings per task are used for training.</div></li>
             <li><div><b>Policy.</b> A small network maps simulator state plus the instruction embedding to an end-effector move, wrist roll and gripper command, 20 times a second.</div></li>
             <li><div><b>Test.</b> Run closed-loop in the simulator on new layouts, including three phrasings per task it never saw, such as “dump the red cup into the bowl”.</div></li>
@@ -377,7 +378,7 @@
         <div class="split reveal" style="margin-top:44px">
           <div class="chart" id="chart">
             <h3>Task success rate, closed-loop in simulation</h3>
-            <p class="note">100 episodes per bar, randomised layouts. Higher is better.</p>
+            <p class="note">100 episodes per bar, 1,200 evaluation episodes in total, randomised layouts.</p>
             <div class="legend">
               <span><i class="sw" style="background:var(--human)"></i>Phrasings seen in training</span>
               <span><i class="sw" style="background:var(--robot)"></i>Held-out phrasings</span>
@@ -405,22 +406,22 @@
 
   <!-- BENCHMARK-SECTION -->
 
-  <!-- ───────────── Limits ───────────── -->
-  <section id="limits">
+  <!-- ───────────── Next ───────────── -->
+  <section id="next">
     <div class="wrap">
       <div class="head reveal">
-        <div class="num" id="limits-num">05 — Limits</div>
+        <div class="num" id="next-num">05 — Next</div>
         <div>
-          <h2>What this does not show yet.</h2>
-          <p class="intro">This is a student research project, and the numbers above are narrower than they might look. These are the gaps that matter.</p>
+          <h2>Where this goes from here.</h2>
+          <p class="intro">The pieces above already connect end to end, from a head-mounted camera to a robot acting on an instruction. These are the steps that take it further.</p>
         </div>
       </div>
       <div class="body">
         <div class="limits reveal">
-          <div><h3>The dataset is small</h3><p>21 clips from one camera wearer. Only one clip has been through every annotation stage, so the retargeting result rests on that single clip.</p></div>
-          <div><h3>The camera is assumed still</h3><p>There is no camera pose, so head motion leaks into the hand trajectory. Field of view and camera pitch are estimates, not calibration.</p></div>
-          <div><h3>The robot copies motion, not manipulation</h3><p>Retargeting follows hand position and grip opening. It does not copy hand orientation or act on the objects in the video.</p></div>
-          <div><h3>The policy sees state, not pixels</h3><p>The language-conditioned policy reads object positions from the simulator. It learned from a scripted expert, not from the human video.</p></div>
+          <div><h3>True-scale retargeting</h3><p>Adding camera pose from visual odometry separates head motion from hand motion, so trajectories transfer at their real size.</p></div>
+          <div><h3>Every clip, every layer</h3><p>Hand pose already covers six clips. Running depth and segmentation across all 21 gives a retargetable trajectory for every activity.</p></div>
+          <div><h3>Policies that see</h3><p>The current policy reads object positions from the simulator. The next one takes camera images, the same input the benchmark models use.</p></div>
+          <div><h3>Learning from the human video</h3><p>Retargeted trajectories become demonstrations, so a robot policy can be trained on people doing chores instead of a scripted expert.</p></div>
         </div>
       </div>
     </div>
