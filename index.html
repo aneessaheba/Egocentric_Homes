@@ -208,7 +208,19 @@
     .fill { transition: none; }
   }
 
-  /* ── Explorer ───────────────────────────────── */
+  /* ── Layer cards ────────────────────────────── */
+  .layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 60px; }
+  .layer { margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+  .layer video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+  .layer figcaption { padding: 18px 20px 20px; border-top: 1px solid var(--line); flex: 1; display: flex; flex-direction: column; }
+  .layer h3 { font: 600 21px/1.15 var(--display); letter-spacing: -0.015em; margin: 10px 0 6px; }
+  .layer p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  .layer .m { margin-top: auto; font: 500 12px/1.4 var(--mono); color: var(--ink); }
+  .layers-note { margin: 14px 0 0; font: 400 12.5px/1.6 var(--mono); color: var(--faint); }
+  @media (max-width: 940px) { .layers { grid-template-columns: 1fr; } }
+  @media (min-width: 941px) and (max-width: 1100px) { .layers { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ── Explorer (unused) ──────────────────────── */
   .explorer { margin-top: 60px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--surface); }
   .ex-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
   .tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
@@ -292,27 +304,33 @@
       <a class="btn" href="https://github.com/aneessaheba/Egocentric_Homes">Pipeline on GitHub ↗</a>
     </div>
 
-    <div class="explorer" id="explore">
-      <div class="ex-top">
-        <div class="tabs" role="tablist" aria-label="Annotation layer">
-          <button role="tab" aria-selected="true" data-layer="raw">Raw video</button>
-          <button role="tab" aria-selected="false" data-layer="hands">Hand pose</button>
-          <button role="tab" aria-selected="false" data-layer="masks">Masks</button>
-          <button role="tab" aria-selected="false" data-layer="depth">Depth</button>
-        </div>
-        <div class="ex-meta">washing a cup · 18 s excerpt · click the video to pause</div>
-      </div>
-      <div class="ex-view" id="ex-view">
-        <video class="on" data-layer="raw" src="assets/site/layer_raw.mp4" poster="assets/site/explorer.jpg" autoplay muted loop playsinline></video>
-        <video data-layer="hands" muted loop playsinline preload="none"></video>
-        <video data-layer="masks" muted loop playsinline preload="none"></video>
-        <video data-layer="depth" muted loop playsinline preload="none"></video>
-      </div>
-      <div class="ex-foot">
-        <p id="ex-text"></p>
-        <div class="keys" id="ex-keys"></div>
-      </div>
+    <div class="layers" id="explore">
+      <figure class="layer">
+        <video data-sync src="assets/site/layer_raw.mp4" poster="assets/site/explorer.jpg" muted loop playsinline preload="auto"></video>
+        <figcaption><span class="tag">Layer 0</span><h3>Raw video</h3><p>4K at 30 fps from a head-mounted camera, one continuous task per clip.</p><div class="m">GoPro, MP4</div></figcaption>
+      </figure>
+      <figure class="layer">
+        <video data-sync src="assets/site/layer_hands.mp4" muted loop playsinline preload="auto"></video>
+        <figcaption><span class="tag">Layer 1</span><h3>Hand tracking</h3><p>21 keypoints per hand on every frame, left and right labelled.</p><div class="m">MediaPipe Hand Landmarker</div></figcaption>
+      </figure>
+      <figure class="layer">
+        <video data-sync src="assets/site/layer_masks.mp4" muted loop playsinline preload="auto"></video>
+        <figcaption><span class="tag">Layer 2</span><h3>Segmentation</h3><p>Pixel masks for each hand and the object region it is working in.</p><div class="m">SAM 2.1 Hiera-Tiny</div></figcaption>
+      </figure>
+      <figure class="layer">
+        <video data-sync src="assets/site/layer_depth.mp4" muted loop playsinline preload="auto"></video>
+        <figcaption><span class="tag">Layer 3</span><h3>Metric depth</h3><p>Distance in millimetres for every pixel. Brighter is closer to the camera.</p><div class="m">Depth Anything V2 Metric</div></figcaption>
+      </figure>
+      <figure class="layer">
+        <video data-src="assets/videos/web/chopping_onion_tracked.mp4" muted loop playsinline preload="none"></video>
+        <figcaption><span class="tag">Layer 4</span><h3>Arm tracking</h3><p>Shoulder, elbow and wrist joints, smoothed over time through fast motion.</p><div class="m">YOLOv8n-pose</div></figcaption>
+      </figure>
+      <figure class="layer">
+        <video data-src="assets/videos/web/washing_clothes_subtitled.mp4" muted loop playsinline preload="none"></video>
+        <figcaption><span class="tag">Layer 5</span><h3>Narration</h3><p>The wearer describes each action aloud; speech is transcribed and time-aligned.</p><div class="m">Whisper</div></figcaption>
+      </figure>
     </div>
+    <p class="layers-note">Layers 0 to 3 show the same 18 seconds of “washing a cup”, playing in sync. Arm tracking is shown on “chopping an onion” and narration on “loading the washer”.</p>
 
     <div class="figures">
       <div><div class="n">37.5<small>K</small></div><div class="l">frames of first-person household video, recorded in 4K at 30 fps</div></div>
@@ -420,7 +438,7 @@
         <div class="num">03 — Download</div>
         <div>
           <h2>Start with the sample. Ask for the rest.</h2>
-          <p class="intro">The sample pack is the excerpt in the explorer above with every layer included, so you can check the formats against your own loader before requesting more.</p>
+          <p class="intro">The sample pack is the “washing a cup” excerpt from the top of this page with its layers included, so you can check the formats against your own loader before requesting more.</p>
         </div>
       </div>
       <div class="body">
@@ -612,32 +630,21 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
 </footer>
 
 <script>
-  // ── Layer explorer: four synced videos, one visible ──
-  const LAYERS = {
-    raw:   { text: "<b>Raw video.</b> 4K at 30 fps from a head-mounted camera, one continuous task per clip.", keys: [] },
-    hands: { text: "<b>Hand pose.</b> 21 keypoints per hand on every frame, from MediaPipe Hand Landmarker.", keys: [["var(--human)", "Left hand"], ["var(--robot)", "Right hand"]] },
-    masks: { text: "<b>Segmentation.</b> SAM 2.1 masks for each hand and the object region it is working in.", keys: [["var(--human)", "Hands"], ["var(--robot)", "Active object"]] },
-    depth: { text: "<b>Metric depth.</b> Depth Anything V2 on every frame, stored in millimetres. Brighter is closer.", keys: [] },
-  };
-  const view = document.getElementById("ex-view");
-  const exVideos = Object.fromEntries([...view.querySelectorAll("video")].map(v => [v.dataset.layer, v]));
-  let active = "raw";
-  function showLayer(name) {
-    const from = exVideos[active], to = exVideos[name];
-    if (!to.src) to.src = `assets/site/layer_${name}.mp4`;
-    const sync = () => { try { to.currentTime = from.currentTime; } catch (e) {} };
-    if (to.readyState >= 1) sync(); else to.addEventListener("loadedmetadata", sync, { once: true });
-    if (!from.paused || from === to) to.play().catch(() => {});
-    if (from !== to) { from.pause(); from.classList.remove("on"); }
-    to.classList.add("on");
-    active = name;
-    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.layer === name));
-    document.getElementById("ex-text").innerHTML = LAYERS[name].text;
-    document.getElementById("ex-keys").innerHTML = LAYERS[name].keys.map(([c, l]) => `<span><i class="dot" style="background:${c}"></i>${l}</span>`).join("");
+  // ── Synced layer cards: start together, correct drift on each loop ──
+  const synced = [...document.querySelectorAll("video[data-sync]")];
+  const lead = synced[0];
+  let started = false;
+  function startSynced() {
+    if (started || synced.some(v => v.readyState < 2)) return;
+    started = true;
+    synced.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
   }
-  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showLayer(b.dataset.layer)));
-  view.addEventListener("click", () => { const v = exVideos[active]; v.paused ? v.play() : v.pause(); });
-  showLayer("raw");
+  synced.forEach(v => v.addEventListener("loadeddata", startSynced));
+  startSynced();
+  setTimeout(() => { if (!started) { started = true; synced.forEach(v => v.play().catch(() => {})); } }, 4000);
+  lead.addEventListener("timeupdate", () => {
+    for (const v of synced) if (v !== lead && Math.abs(v.currentTime - lead.currentTime) > 0.2) v.currentTime = lead.currentTime;
+  });
 
   // ── Clip wall ──
   const CLIPS = [
