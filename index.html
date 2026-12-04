@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Egocentric Homes — first-person household video to robot motion</title>
-<meta name="description" content="An open project that records first-person household activity, annotates it with hand pose, segmentation, depth and narration, and carries it into robot simulation: retargeting, a language-conditioned policy, and a LIBERO benchmark run.">
+<title>Egocentric Homes — first-person household activity dataset and open pipeline</title>
+<meta name="description" content="A first-person dataset of household tasks in 4K with hand pose, segmentation, metric depth and narration, an open-source annotation pipeline, and robot manipulation baselines in MuJoCo.">
 <meta property="og:title" content="Egocentric Homes">
-<meta property="og:description" content="First-person household video, annotated and carried into robot simulation.">
-<meta property="og:image" content="assets/site/retarget.jpg">
+<meta property="og:description" content="First-person household activity data, an open annotation pipeline, and robot baselines.">
+<meta property="og:image" content="https://aneessaheba.github.io/Egocentric_Homes/assets/site/explorer.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,8 +57,8 @@
   .eyebrow { font: 500 12.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .eyebrow b { color: var(--human); font-weight: 500; }
   h1 {
-    font: 700 clamp(42px, 6.6vw, 92px)/0.98 var(--display);
-    letter-spacing: -0.035em; margin: 22px 0 0; max-width: 17ch; text-wrap: balance;
+    font: 700 clamp(40px, 6.2vw, 86px)/0.99 var(--display);
+    letter-spacing: -0.035em; margin: 22px 0 0; max-width: 16ch; text-wrap: balance;
   }
   h1 .h { color: var(--human); }
   h1 .r { color: var(--robot); }
@@ -207,6 +207,61 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .fill { transition: none; }
   }
+
+  /* ── Explorer ───────────────────────────────── */
+  .explorer { margin-top: 60px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--surface); }
+  .ex-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+  .tabs button {
+    font: 500 13px/1 var(--mono); color: var(--muted); background: none; border: 0; cursor: pointer;
+    padding: 10px 16px; border-radius: 999px; transition: background .15s, color .15s;
+  }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  .tabs button:focus-visible, .copy:focus-visible { outline: 2px solid var(--robot); outline-offset: 2px; }
+  .ex-meta { font: 400 12.5px/1.3 var(--mono); color: var(--faint); }
+  .ex-view { position: relative; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
+  .ex-view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .18s; }
+  .ex-view video.on { opacity: 1; }
+  .ex-foot { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--line); }
+  .ex-foot p { margin: 0; font-size: 15px; color: var(--muted); }
+  .ex-foot p b { color: var(--ink); font-weight: 500; }
+  .ex-foot code { white-space: nowrap; }
+  .keys { display: flex; gap: 16px; font: 500 12px/1 var(--mono); color: var(--muted); }
+  .keys span { display: inline-flex; gap: 7px; align-items: center; }
+
+  /* ── Code blocks ────────────────────────────── */
+  .code { position: relative; border: 1px solid var(--line); border-radius: 14px; background: #0a0c0b; overflow: hidden; }
+  .code .bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 10px 18px; border-bottom: 1px solid var(--line); font: 500 12px/1 var(--mono); color: var(--faint); }
+  .copy { font: 500 12px/1 var(--mono); color: var(--muted); background: var(--raised); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .copy:hover { color: var(--ink); border-color: var(--muted); }
+  .code pre { margin: 0; padding: 18px; overflow-x: auto; font: 400 13px/1.65 var(--mono); color: #cfd3cb; tab-size: 2; }
+  .code pre .k { color: var(--robot); } .code pre .s { color: #d9a066; } .code pre .c { color: var(--faint); }
+
+  /* ── Download ───────────────────────────────── */
+  .dl { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .dl > div { background: var(--surface); padding: 30px; }
+  .dl h3 { font: 600 25px/1.15 var(--display); letter-spacing: -0.02em; margin: 10px 0 10px; }
+  .dl p { margin: 0 0 18px; color: var(--muted); font-size: 15.5px; }
+  .tag { font: 500 11.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--human); }
+  .tag.b { color: var(--robot); }
+  .dl ul { margin: 0 0 24px; padding: 0; list-style: none; }
+  .dl li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .dl li b { color: var(--ink); font-weight: 500; font-family: var(--mono); font-size: 13px; }
+  .lic, .dl p.lic { margin: 16px 0 0; font: 400 12.5px/1.6 var(--mono); color: var(--faint); }
+  .dl .btn { display: inline-block; }
+  .lic a { color: var(--muted); }
+
+  .transcript { list-style: none; margin: 0; padding: 0; }
+  .transcript li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .transcript time { font: 400 12.5px/1.8 var(--mono); color: var(--faint); }
+  .models td:last-child, .models th:last-child { text-align: right; padding-right: 0; }
+
+  @media (max-width: 940px) {
+    .dl { grid-template-columns: 1fr; }
+    .ex-foot { grid-template-columns: 1fr; }
+    .tabs button { padding: 9px 11px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -215,11 +270,12 @@
   <div class="wrap">
     <a class="mark" href="#top">egocentric<span>/</span>homes</a>
     <nav>
-      <a href="#dataset">Dataset</a>
+      <a href="#explore">Explore</a>
+      <a href="#annotations">Annotations</a>
+      <a href="#download">Download</a>
       <a href="#pipeline">Pipeline</a>
-      <a href="#retarget">Retargeting</a>
-      <a href="#policy">Policy</a>
-      <a href="#next">Next</a>
+      <a href="#baselines">Baselines</a>
+      <a href="#cite">Cite</a>
       <a class="gh" href="https://github.com/aneessaheba/Egocentric_Homes">GitHub ↗</a>
     </nav>
   </div>
@@ -227,40 +283,53 @@
 
 <main id="top">
   <div class="wrap hero">
-    <p class="eyebrow"><b>●</b>&nbsp; Open embodied AI project</p>
-    <h1>From a <span class="h">human hand</span> at the sink to a <span class="r">robot arm</span> in simulation.</h1>
-    <p class="lede">Egocentric Homes records everyday household tasks from a head-mounted camera, annotates every frame with <strong>hand pose, segmentation, metric depth and spoken narration</strong>, and then carries that data into robotics: retargeting the hand onto a simulated Franka arm and training a policy that follows language instructions.</p>
+    <p class="eyebrow"><b>●</b>&nbsp; Egocentric dataset · open-source pipeline · robot baselines</p>
+    <h1>Household tasks, <span class="h">first person</span>, annotated for <span class="r">robots</span>.</h1>
+    <p class="lede">Egocentric Homes is a dataset of everyday chores filmed from a head-mounted camera in 4K, with <strong>hand pose, arm pose, segmentation, metric depth and spoken narration</strong> on the frames. The pipeline that produces every layer is open source, and the data already drives a simulated robot arm.</p>
     <div class="cta">
-      <a class="btn solid" href="#retarget">See the retargeting</a>
-      <a class="btn" href="https://github.com/aneessaheba/Egocentric_Homes">Read the code ↗</a>
+      <a class="btn solid" href="#download">Download the sample pack</a>
+      <a class="btn" href="#explore">Explore the data</a>
+      <a class="btn" href="https://github.com/aneessaheba/Egocentric_Homes">Pipeline on GitHub ↗</a>
     </div>
 
-    <div class="stage">
-      <video autoplay muted loop playsinline preload="auto" poster="assets/site/retarget.jpg">
-        <source src="assets/site/retarget.mp4" type="video/mp4">
-      </video>
-      <div class="stage-bar">
-        <div><i class="dot h"></i>Source clip: washing a cup, tracked palm marked</div>
-        <div><i class="dot r"></i>Franka Panda in MuJoCo following the same hand, live tracking error shown</div>
+    <div class="explorer" id="explore">
+      <div class="ex-top">
+        <div class="tabs" role="tablist" aria-label="Annotation layer">
+          <button role="tab" aria-selected="true" data-layer="raw">Raw video</button>
+          <button role="tab" aria-selected="false" data-layer="hands">Hand pose</button>
+          <button role="tab" aria-selected="false" data-layer="masks">Masks</button>
+          <button role="tab" aria-selected="false" data-layer="depth">Depth</button>
+        </div>
+        <div class="ex-meta">washing a cup · 18 s excerpt · click the video to pause</div>
+      </div>
+      <div class="ex-view" id="ex-view">
+        <video class="on" data-layer="raw" src="assets/site/layer_raw.mp4" poster="assets/site/explorer.jpg" autoplay muted loop playsinline></video>
+        <video data-layer="hands" muted loop playsinline preload="none"></video>
+        <video data-layer="masks" muted loop playsinline preload="none"></video>
+        <video data-layer="depth" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="ex-foot">
+        <p id="ex-text"></p>
+        <div class="keys" id="ex-keys"></div>
       </div>
     </div>
 
     <div class="figures">
-      <div><div class="n">37.5<small>K</small></div><div class="l">frames of first-person household video, recorded in 4K</div></div>
-      <div><div class="n">269<small>K</small></div><div class="l">hand keypoints tracked, with 7,298 masks and 2,281 depth maps</div></div>
-      <div><div class="n">6.6<small>mm</small></div><div class="l">mean error when the simulated arm tracks a retargeted human hand</div></div>
-      <div><div class="n">94<small>%</small></div><div class="l">task success for the language-conditioned policy on phrasings it never saw</div></div>
+      <div><div class="n">37.5<small>K</small></div><div class="l">frames of first-person household video, recorded in 4K at 30 fps</div></div>
+      <div><div class="n">269<small>K</small></div><div class="l">hand keypoints tracked, 21 per hand, left and right</div></div>
+      <div><div class="n">7,298</div><div class="l">hand and object masks, alongside 2,281 metric depth maps</div></div>
+      <div><div class="n">18</div><div class="l">household activities across 21 clips, from washing up to laundry</div></div>
     </div>
   </div>
 
-  <!-- ───────────── Dataset ───────────── -->
-  <section id="dataset">
+  <!-- ───────────── Activities ───────────── -->
+  <section id="activities">
     <div class="wrap">
       <div class="head reveal">
-        <div class="num">01 — Dataset</div>
+        <div class="num">01 — The data</div>
         <div>
           <h2>Ordinary chores, seen from where the hands are.</h2>
-          <p class="intro">Each clip is one continuous household task filmed from a head-mounted action camera: washing up, folding laundry, making tea, sweeping. <strong>21 clips and 37,500 4K frames across 18 activities</strong>, with more being recorded.</p>
+          <p class="intro">Each clip is one continuous task filmed from a head-mounted action camera, the viewpoint a home robot would have of its own hands. <strong>21 clips and 37,500 4K frames across 18 activities</strong>, with more being recorded.</p>
         </div>
       </div>
       <div class="body">
@@ -269,113 +338,199 @@
     </div>
   </section>
 
+  <!-- ───────────── Annotations ───────────── -->
+  <section id="annotations">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num">02 — Annotations</div>
+        <div>
+          <h2>Five annotation layers, one file per clip.</h2>
+          <p class="intro">Each clip gets a single JSON file with one entry per frame. Hand keypoints are stored inline; masks and depth are referenced as image files that are pixel-aligned with the video.</p>
+        </div>
+      </div>
+      <div class="body">
+        <div class="split reveal">
+          <div class="code">
+            <div class="bar"><span>annotations.json — one frame</span><button class="copy" data-copy="json">Copy</button></div>
+<pre id="json">{
+  <span class="k">"frame_id"</span>: 120,
+  <span class="k">"timestamp_sec"</span>: 4.004,
+  <span class="k">"hands"</span>: [{
+    <span class="k">"label"</span>: <span class="s">"left"</span>,
+    <span class="k">"confidence"</span>: 0.7854,
+    <span class="k">"keypoints"</span>: {
+      <span class="k">"WRIST"</span>:     { <span class="k">"px"</span>: 1588, <span class="k">"py"</span>: 1388, <span class="k">"x"</span>: 0.4138, <span class="k">"y"</span>: 0.6427, <span class="k">"z"</span>: 0.0 },
+      <span class="k">"THUMB_CMC"</span>: { <span class="k">"px"</span>: 1691, <span class="k">"py"</span>: 1326, <span class="k">"x"</span>: 0.4405, <span class="k">"y"</span>: 0.6142, <span class="k">"z"</span>: -0.0138 }
+      <span class="c">// … 19 more keypoints</span>
+    }
+  }],
+  <span class="k">"masks"</span>: [
+    { <span class="k">"category"</span>: <span class="s">"hand"</span>, <span class="k">"label"</span>: <span class="s">"left"</span>, <span class="k">"pixel_count"</span>: 89847,
+      <span class="k">"mask_path"</span>: <span class="s">"masks/frame_001199_hand_left.png"</span> },
+    { <span class="k">"category"</span>: <span class="s">"active_object"</span>, <span class="k">"label"</span>: <span class="s">"near_left"</span>, <span class="k">"pixel_count"</span>: 402071,
+      <span class="k">"mask_path"</span>: <span class="s">"masks/frame_001199_object_left.png"</span> }
+  ],
+  <span class="k">"depth"</span>: {
+    <span class="k">"depth_path"</span>: <span class="s">"depth/frame_001199.png"</span>,
+    <span class="k">"depth_unit"</span>: <span class="s">"mm"</span>,
+    <span class="k">"min_depth_m"</span>: 0.6784, <span class="k">"max_depth_m"</span>: 2.2745
+  }
+}</pre>
+          </div>
+          <div>
+            <h3 class="sub">Annotations produced so far</h3>
+            <table>
+              <thead><tr><th>Layer</th><th>Format</th><th class="v">Volume</th></tr></thead>
+              <tbody>
+                <tr><td>Raw video</td><td><span>4K MP4, 30 fps</span></td><td class="v">37,510 frames</td></tr>
+                <tr><td>Hand pose</td><td><span>21 keypoints per hand</span></td><td class="v">269,451 keypoints</td></tr>
+                <tr><td>Hand detections</td><td><span>Left and right</span></td><td class="v">12,831 hands</td></tr>
+                <tr><td>Arm pose</td><td><span>Shoulder, elbow, wrist</span></td><td class="v">6,470 frames</td></tr>
+                <tr><td>Segmentation</td><td><span>Binary PNG</span></td><td class="v">7,298 masks</td></tr>
+                <tr><td>Metric depth</td><td><span>16-bit PNG, mm</span></td><td class="v">2,281 maps</td></tr>
+                <tr><td>Narration</td><td><span>JSON and SRT</span></td><td class="v">3 clips</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split reveal" style="margin-top:44px">
+          <figure class="clip" style="aspect-ratio:16/9"><video data-src="assets/videos/web/washing_clothes_subtitled.mp4" muted loop playsinline preload="none"></video><figcaption>Narration aligned to video</figcaption></figure>
+          <div>
+            <h3 class="sub">Spoken narration, in the wearer's own words</h3>
+            <ol class="transcript">
+              <li><time>0:01.8</time>I am opening the washer.</li>
+              <li><time>0:07.6</time>I am putting clothes in the washer.</li>
+              <li><time>0:22.2</time>I am opening the cupboard.</li>
+              <li><time>0:27.9</time>I am taking detergent.</li>
+              <li><time>0:41.6</time>I am pouring the detergent.</li>
+              <li><time>1:14.2</time>I am turning on the washer.</li>
+            </ol>
+            <p class="lic">The person doing the task says what they are doing as they do it. Whisper transcribes the audio and each sentence is timestamped against the frames.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Download ───────────── -->
+  <section id="download">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num">03 — Download</div>
+        <div>
+          <h2>Start with the sample. Ask for the rest.</h2>
+          <p class="intro">The sample pack is the excerpt in the explorer above with every layer included, so you can check the formats against your own loader before requesting more.</p>
+        </div>
+      </div>
+      <div class="body">
+        <div class="dl reveal">
+          <div>
+            <span class="tag">Open now</span>
+            <h3>Sample pack v0.1</h3>
+            <p>One fully annotated 18-second excerpt of “washing a cup”.</p>
+            <ul>
+              <li><span>Video, 1080p</span><b>539 frames</b></li>
+              <li><span>Hand pose, every frame</span><b>annotations.json</b></li>
+              <li><span>Hand and object masks</span><b>616 PNGs</b></li>
+              <li><span>Metric depth maps</span><b>180 PNGs</b></li>
+              <li><span>Size</span><b>52 MB zip</b></li>
+            </ul>
+            <a class="btn solid" href="https://github.com/aneessaheba/Egocentric_Homes/releases/download/v0.1-sample/egocentric_homes_sample_v0.1.zip">Download sample pack</a>
+            <p class="lic">Data: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, free for research with attribution.</p>
+          </div>
+          <div>
+            <span class="tag b">On request</span>
+            <h3>Full dataset and commercial use</h3>
+            <p>All 21 clips in 4K with their annotation layers, or a licence to use the data in a commercial product. Tell us what you are building and which activities you need.</p>
+            <a class="btn" href="mailto:aneessaheba04@gmail.com?subject=Egocentric%20Homes%20dataset%20request">Request access</a>
+            <p class="lic">Want a task that is not here yet? New activities are recorded on request and run through the same pipeline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ───────────── Pipeline ───────────── -->
   <section id="pipeline">
     <div class="wrap">
       <div class="head reveal">
-        <div class="num">02 — Pipeline</div>
+        <div class="num">04 — Pipeline</div>
         <div>
-          <h2>Six stages between raw video and usable data.</h2>
-          <p class="intro">One command, <code>python pipeline/run_pipeline.py</code>, runs a clip through every stage and writes a single combined annotation file. Clips that score under 60 on the quality gate are set aside, never deleted.</p>
+          <h2>Open source, from raw video to annotations.</h2>
+          <p class="intro">The whole annotation pipeline is on GitHub under the MIT licence. Point it at your own first-person footage and it produces the same layers, in the same format, with one command.</p>
         </div>
       </div>
       <div class="body">
-        <div class="stages reveal">
+        <div class="code reveal">
+          <div class="bar"><span>Quick start</span><button class="copy" data-copy="quick">Copy</button></div>
+<pre id="quick">git clone https://github.com/aneessaheba/Egocentric_Homes
+cd Egocentric_Homes &amp;&amp; pip install -r requirements.txt
+cp your_videos/*.mp4 assets/videos/
+python pipeline/run_pipeline.py        <span class="c"># all six stages, one combined JSON per clip</span></pre>
+        </div>
+        <div class="stages reveal" style="margin-top:10px">
           <div class="stg"><div class="k">01</div><h3>Hand pose</h3><p>21 keypoints per hand on every frame, with left and right labels corrected when the detector confuses them.</p><div class="m">MediaPipe Hand Landmarker</div></div>
           <div class="stg"><div class="k">02</div><h3>Arm pose</h3><p>Shoulder, elbow and wrist tracks, smoothed over time to survive fast motion.</p><div class="m">YOLOv8n-pose</div></div>
           <div class="stg"><div class="k">03</div><h3>Segmentation</h3><p>Masks for hands and the objects they touch, prompted by the hand boxes from stage one.</p><div class="m">SAM 2.1 Hiera-Tiny</div></div>
           <div class="stg"><div class="k">04</div><h3>Metric depth</h3><p>A depth map in metres for every frame, saved as 16-bit PNG and pixel-aligned with the masks.</p><div class="m">Depth Anything V2 Metric Indoor</div></div>
-          <div class="stg"><div class="k">05</div><h3>Narration</h3><p>The person describes what they are doing while they do it. Speech is transcribed and aligned to frames.</p><div class="m">Whisper base</div></div>
+          <div class="stg"><div class="k">05</div><h3>Narration</h3><p>Speech is transcribed and every sentence is aligned to the frames it describes.</p><div class="m">Whisper base</div></div>
           <div class="stg"><div class="k">06</div><h3>Quality gate</h3><p>Blur, lighting, contrast, hand visibility and motion are scored from 0 to 100 before a clip is accepted.</p><div class="m">OpenCV + MediaPipe</div></div>
         </div>
-        <div class="samples">
-          <figure class="clip"><video data-src="assets/videos/web/chopping_onion_tracked.mp4" muted loop playsinline preload="none"></video><figcaption>Hand and arm tracking</figcaption></figure>
-          <figure class="clip"><video data-src="assets/videos/web/WashingCup_segmented.mp4" muted loop playsinline preload="none"></video><figcaption>Hand and object masks</figcaption></figure>
-          <figure class="clip"><video data-src="assets/videos/web/washing_clothes_subtitled.mp4" muted loop playsinline preload="none"></video><figcaption>Aligned narration</figcaption></figure>
-        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="cover reveal">
-          <h3 class="sub">Annotations produced so far</h3>
+  <!-- ───────────── Baselines ───────────── -->
+  <section id="baselines">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num">05 — Baselines</div>
+        <div>
+          <h2>What the data can already do for a robot.</h2>
+          <p class="intro">Two baselines ship with the repository, both in <strong>MuJoCo</strong> with a Franka Panda arm: replaying a human hand trajectory on the robot, and a policy that carries out household instructions.</p>
+        </div>
+      </div>
+      <div class="body">
+        <h3 class="sub reveal">Hand-to-robot retargeting</h3>
+        <div class="stage reveal" style="margin-top:0">
+          <video data-src="assets/site/retarget.mp4" muted loop playsinline preload="none" poster="assets/site/retarget.jpg"></video>
+          <div class="stage-bar">
+            <div><i class="dot h"></i>Dataset clip, tracked palm marked</div>
+            <div><i class="dot r"></i>Franka Panda following the same hand, live tracking error shown</div>
+          </div>
+        </div>
+        <div class="split reveal" style="margin-top:32px">
+          <ol class="steps">
+            <li><div><b>Palm in 3D.</b> Hand keypoints give the palm in pixels; the depth layer lifts it into 3D.</div></li>
+            <li><div><b>Clean trajectory.</b> Spikes are rejected, gaps filled, and the path rescaled into the arm's workspace.</div></li>
+            <li><div><b>Closed-loop tracking.</b> Differential inverse kinematics at 100 Hz, with finger pinch driving the gripper.</div></li>
+          </ol>
           <table>
-            <thead><tr><th>Layer</th><th>Output</th><th class="v">Volume</th></tr></thead>
             <tbody>
-              <tr><td>Raw video</td><td><span>4K, 30 fps, 21 clips</span></td><td class="v">37,510 frames</td></tr>
-              <tr><td>Hand pose</td><td><span>21 keypoints per hand, JSON</span></td><td class="v">269,451 keypoints</td></tr>
-              <tr><td>Hand detections</td><td><span>Left and right, per frame</span></td><td class="v">12,831 hands</td></tr>
-              <tr><td>Arm pose</td><td><span>Shoulder, elbow and wrist tracks</span></td><td class="v">6,470 frames</td></tr>
-              <tr><td>Segmentation</td><td><span>Hand and object masks, binary PNG</span></td><td class="v">7,298 masks</td></tr>
-              <tr><td>Metric depth</td><td><span>16-bit PNG, millimetres</span></td><td class="v">2,281 maps</td></tr>
-              <tr><td>Narration</td><td><span>Timestamped JSON and SRT</span></td><td class="v">3 clips</td></tr>
+              <tr><td>Mean end-effector error</td><td class="v">6.6 mm</td></tr>
+              <tr><td>95th percentile error</td><td class="v">18.2 mm</td></tr>
+              <tr><td>Steps within 10 mm of target</td><td class="v">83.4%</td></tr>
+              <tr><td>Time at a joint limit</td><td class="v">0%</td></tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ───────────── Retargeting ───────────── -->
-  <section id="retarget">
-    <div class="wrap">
-      <div class="head reveal">
-        <div class="num">03 — Retargeting</div>
-        <div>
-          <h2>The hand's path becomes the robot's target.</h2>
-          <p class="intro">The video at the top of this page is the result: 76 seconds of a person washing a cup, replayed by a simulated <strong>Franka Panda</strong> in MuJoCo. Nothing is keyframed. The arm is driven closed-loop from the pipeline's own outputs.</p>
-        </div>
-      </div>
-      <div class="body">
-        <div class="split reveal">
-          <ol class="steps">
-            <li><div><b>Locate the palm.</b> The centre of the wrist and two knuckles, in pixels, from the hand pose stage.</div></li>
-            <li><div><b>Read its depth.</b> The median of a small patch in that frame's metric depth map.</div></li>
-            <li><div><b>Lift to 3D.</b> Unproject through a pinhole camera model into the camera frame.</div></li>
-            <li><div><b>Clean the track.</b> Reject spikes, fill gaps, and smooth depth over about a second, since single-frame depth flickers by centimetres.</div></li>
-            <li><div><b>Fit the workspace.</b> Rotate into the robot's base frame and scale so every target is reachable.</div></li>
-            <li><div><b>Track it.</b> Damped least-squares differential inverse kinematics with velocity feedforward, at 100 Hz. Finger pinch drives the gripper.</div></li>
-          </ol>
-          <div>
-            <h3 class="sub">Tracking accuracy, one 76 s clip</h3>
-            <table>
-              <tbody>
-                <tr><td>Mean end-effector error</td><td class="v">6.6 mm</td></tr>
-                <tr><td>95th percentile error</td><td class="v">18.2 mm</td></tr>
-                <tr><td>Worst case</td><td class="v">65.1 mm</td></tr>
-                <tr><td>Steps within 10 mm of target</td><td class="v">83.4%</td></tr>
-                <tr><td>Frames with usable hand and depth</td><td class="v">81.6%</td></tr>
-                <tr><td>Time at a joint limit</td><td class="v">0%</td></tr>
-              </tbody>
-            </table>
-            <p class="callout"><b>Human reach, robot reach.</b> The trajectory is rescaled into the Panda's workspace before tracking, so the arm reproduces the form of the movement inside the space it can reach, with no time spent at a joint limit.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── Policy ───────────── -->
-  <section id="policy">
-    <div class="wrap">
-      <div class="head reveal">
-        <div class="num">04 — Policy</div>
-        <div>
-          <h2>Tell it which cup, and what to do with it.</h2>
-          <p class="intro">Three household tasks in MuJoCo, each with a measurable goal: <strong>pick up</strong> a cup, <strong>place</strong> it on a plate, or <strong>pour</strong> its beads into a bowl. There is a red cup and a blue cup, positions are randomised, and the instruction is the only thing that says which task and which cup.</p>
-        </div>
-      </div>
-      <div class="body">
+        <h3 class="sub reveal" style="margin-top:72px">Language-conditioned manipulation</h3>
         <div class="split reveal">
           <div class="frame">
             <video data-src="assets/site/policy.mp4" muted loop playsinline preload="none" poster="assets/site/policy.jpg"></video>
           </div>
-          <ol class="steps">
-            <li><div><b>Demonstrations.</b> 600 successful episodes (53,152 control steps) from a scripted expert, with noise injected so the data includes recoveries.</div></li>
-            <li><div><b>Language.</b> Each instruction is embedded by a frozen MiniLM sentence encoder. Six phrasings per task are used for training.</div></li>
-            <li><div><b>Policy.</b> A small network maps simulator state plus the instruction embedding to an end-effector move, wrist roll and gripper command, 20 times a second.</div></li>
-            <li><div><b>Test.</b> Run closed-loop in the simulator on new layouts, including three phrasings per task it never saw, such as “dump the red cup into the bowl”.</div></li>
-          </ol>
+          <div>
+            <p class="intro" style="margin-top:0">Three tasks, each with a measurable goal: <strong>pick up</strong> a cup, <strong>place</strong> it on a plate, or <strong>pour</strong> its beads into a bowl. A red and a blue cup sit in random positions, and the instruction is the only thing that says which task and which cup.</p>
+            <ol class="steps" style="margin-top:22px">
+              <li><div><b>600 demonstrations</b> (53,152 control steps) with recovery noise injected.</div></li>
+              <li><div><b>Frozen MiniLM</b> sentence embeddings condition a behaviour cloning policy at 20 Hz.</div></li>
+              <li><div><b>Tested on unseen wording</b> such as “dump the red cup into the bowl”.</div></li>
+            </ol>
+          </div>
         </div>
-
-        <div class="split reveal" style="margin-top:44px">
+        <div class="split reveal" style="margin-top:36px">
           <div class="chart" id="chart">
             <h3>Task success rate, closed-loop in simulation</h3>
             <p class="note">100 episodes per bar, 1,200 evaluation episodes in total, randomised layouts.</p>
@@ -386,8 +541,7 @@
             <div class="rows" id="rows"></div>
             <div class="axis"><div><span>0%</span><span>50%</span><span>100%</span></div></div>
           </div>
-          <div class="ablate">
-            <h3 class="sub">Is it really reading the instruction?</h3>
+          <div>
             <table>
               <thead><tr><th>Instruction given</th><th class="v">Mean success</th></tr></thead>
               <tbody>
@@ -397,31 +551,53 @@
                 <tr><td>No instruction at all</td><td class="v">0.3%</td></tr>
               </tbody>
             </table>
-            <p class="callout"><b>Yes.</b> Same scenes, same goal. Change only the words and success collapses, because the policy goes for the cup it was told about. For reference, the scripted expert itself succeeds on 100%, 100% and 95% of pick, place and pour.</p>
+            <p class="callout"><b>It follows the words.</b> Same scenes, same goal: change only the instruction and success collapses, because the policy goes for the cup it was told about.</p>
           </div>
+        </div>
+        <!-- BENCHMARK -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Roadmap ───────────── -->
+  <section id="next">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="num">06 — Roadmap</div>
+        <div>
+          <h2>Where this goes from here.</h2>
+        </div>
+      </div>
+      <div class="body">
+        <div class="limits reveal">
+          <div><h3>More homes, more tasks</h3><p>New activities and new kitchens, recorded on request and released with the same layers.</p></div>
+          <div><h3>Every clip, every layer</h3><p>Depth and segmentation across all 21 clips, so every activity has a retargetable trajectory.</p></div>
+          <div><h3>True-scale retargeting</h3><p>Camera pose from visual odometry, so hand trajectories transfer to the robot at their real size.</p></div>
+          <div><h3>Policies trained on the human video</h3><p>Retargeted trajectories as demonstrations, so robots learn chores from people doing them.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BENCHMARK-SECTION -->
-
-  <!-- ───────────── Next ───────────── -->
-  <section id="next">
+  <!-- ───────────── Cite ───────────── -->
+  <section id="cite">
     <div class="wrap">
       <div class="head reveal">
-        <div class="num" id="next-num">05 — Next</div>
+        <div class="num">07 — Cite</div>
         <div>
-          <h2>Where this goes from here.</h2>
-          <p class="intro">The pieces above already connect end to end, from a head-mounted camera to a robot acting on an instruction. These are the steps that take it further.</p>
+          <h2>Using the data or the pipeline?</h2>
+          <p class="intro">Please cite the project, and get in touch if you are building on it: <a href="mailto:aneessaheba04@gmail.com">aneessaheba04@gmail.com</a>.</p>
         </div>
       </div>
       <div class="body">
-        <div class="limits reveal">
-          <div><h3>True-scale retargeting</h3><p>Adding camera pose from visual odometry separates head motion from hand motion, so trajectories transfer at their real size.</p></div>
-          <div><h3>Every clip, every layer</h3><p>Hand pose already covers six clips. Running depth and segmentation across all 21 gives a retargetable trajectory for every activity.</p></div>
-          <div><h3>Policies that see</h3><p>The current policy reads object positions from the simulator. The next one takes camera images, the same input the benchmark models use.</p></div>
-          <div><h3>Learning from the human video</h3><p>Retargeted trajectories become demonstrations, so a robot policy can be trained on people doing chores instead of a scripted expert.</p></div>
+        <div class="code reveal">
+          <div class="bar"><span>BibTeX</span><button class="copy" data-copy="bib">Copy</button></div>
+<pre id="bib">@misc{egocentrichomes2026,
+  title        = {Egocentric Homes: First-Person Household Activity Data with an Open Annotation Pipeline},
+  author       = {Saheba, Anees},
+  year         = {2026},
+  howpublished = {\url{https://github.com/aneessaheba/Egocentric_Homes}}
+}</pre>
         </div>
       </div>
     </div>
@@ -430,13 +606,40 @@
 
 <footer>
   <div class="wrap">
-    <div>Egocentric Homes · code and sample data on <a href="https://github.com/aneessaheba/Egocentric_Homes">GitHub</a></div>
+    <div>Egocentric Homes · code <a href="https://github.com/aneessaheba/Egocentric_Homes/blob/main/LICENSE">MIT</a> · data <a href="https://github.com/aneessaheba/Egocentric_Homes/blob/main/LICENSE-DATA.md">CC BY-NC 4.0</a> · <a href="https://github.com/aneessaheba/Egocentric_Homes">GitHub</a></div>
     <div>Built with MuJoCo, MediaPipe, SAM 2.1, Depth Anything V2 and Whisper</div>
   </div>
 </footer>
 
 <script>
-  // Clip wall
+  // ── Layer explorer: four synced videos, one visible ──
+  const LAYERS = {
+    raw:   { text: "<b>Raw video.</b> 4K at 30 fps from a head-mounted camera, one continuous task per clip.", keys: [] },
+    hands: { text: "<b>Hand pose.</b> 21 keypoints per hand on every frame, from MediaPipe Hand Landmarker.", keys: [["var(--human)", "Left hand"], ["var(--robot)", "Right hand"]] },
+    masks: { text: "<b>Segmentation.</b> SAM 2.1 masks for each hand and the object region it is working in.", keys: [["var(--human)", "Hands"], ["var(--robot)", "Active object"]] },
+    depth: { text: "<b>Metric depth.</b> Depth Anything V2 on every frame, stored in millimetres. Brighter is closer.", keys: [] },
+  };
+  const view = document.getElementById("ex-view");
+  const exVideos = Object.fromEntries([...view.querySelectorAll("video")].map(v => [v.dataset.layer, v]));
+  let active = "raw";
+  function showLayer(name) {
+    const from = exVideos[active], to = exVideos[name];
+    if (!to.src) to.src = `assets/site/layer_${name}.mp4`;
+    const sync = () => { try { to.currentTime = from.currentTime; } catch (e) {} };
+    if (to.readyState >= 1) sync(); else to.addEventListener("loadedmetadata", sync, { once: true });
+    if (!from.paused || from === to) to.play().catch(() => {});
+    if (from !== to) { from.pause(); from.classList.remove("on"); }
+    to.classList.add("on");
+    active = name;
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.layer === name));
+    document.getElementById("ex-text").innerHTML = LAYERS[name].text;
+    document.getElementById("ex-keys").innerHTML = LAYERS[name].keys.map(([c, l]) => `<span><i class="dot" style="background:${c}"></i>${l}</span>`).join("");
+  }
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showLayer(b.dataset.layer)));
+  view.addEventListener("click", () => { const v = exVideos[active]; v.paused ? v.play() : v.pause(); });
+  showLayer("raw");
+
+  // ── Clip wall ──
   const CLIPS = [
     ["washing_cup", "washing a cup"], ["cutting_banana", "cutting a banana"],
     ["folding_clothes", "folding clothes"], ["making_tea", "making tea"],
@@ -451,7 +654,7 @@
     `<figure class="clip"><video data-src="assets/videos/web/${file}.mp4" muted loop playsinline preload="none" aria-label="${label}"></video><figcaption>${label}</figcaption></figure>`
   ).join("");
 
-  // Success-rate chart: [task, seen %, held-out %]
+  // ── Success-rate chart: [task, seen %, held-out %] ──
   const RESULTS = [["Pick", 99, 99], ["Place", 97, 96], ["Pour", 88, 88]];
   document.getElementById("rows").innerHTML = RESULTS.map(([task, seen, held]) => `
     <div class="row">
@@ -462,7 +665,13 @@
       </div>
     </div>`).join("");
 
-  // Load and play videos only while they are on screen.
+  // ── Copy buttons ──
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText);
+    const old = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = old, 1400);
+  }));
+
+  // ── Load and play videos only while they are on screen ──
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const videos = new IntersectionObserver(entries => {
     for (const e of entries) {
@@ -470,16 +679,14 @@
       if (e.isIntersecting) {
         if (!v.src && v.dataset.src) v.src = v.dataset.src;
         if (still) v.controls = true; else v.play().catch(() => {});
-      } else if (v.src) {
-        v.pause();
-      }
+      } else if (v.src) v.pause();
     }
   }, { rootMargin: "200px" });
   document.querySelectorAll("video[data-src]").forEach(v => videos.observe(v));
 
   const reveal = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll(".reveal, .chart").forEach(el => reveal.observe(el));
 </script>
 </body>
