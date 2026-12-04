@@ -7,7 +7,7 @@
 <meta name="description" content="A first-person dataset of household tasks in 4K with hand pose, segmentation, metric depth and narration, an open-source annotation pipeline, and robot manipulation baselines in MuJoCo.">
 <meta property="og:title" content="Egocentric Homes">
 <meta property="og:description" content="First-person household activity data, an open annotation pipeline, and robot baselines.">
-<meta property="og:image" content="https://aneessaheba.github.io/Egocentric_Homes/assets/site/explorer.jpg">
+<meta property="og:image" content="https://aneessaheba.github.io/Egocentric_Homes/assets/site/card_hands.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -306,31 +306,30 @@
 
     <div class="layers" id="explore">
       <figure class="layer">
-        <video data-sync src="assets/site/layer_raw.mp4" poster="assets/site/explorer.jpg" muted loop playsinline preload="auto"></video>
-        <figcaption><span class="tag">Layer 0</span><h3>Raw video</h3><p>4K at 30 fps from a head-mounted camera, one continuous task per clip.</p><div class="m">GoPro, MP4</div></figcaption>
+        <video data-src="assets/site/card_raw.mp4" poster="assets/site/card_raw.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span class="tag">Layer 0 · pouring water</span><h3>Raw video</h3><p>4K at 30 fps from a head-mounted camera, one continuous task per clip.</p><div class="m">GoPro, MP4</div></figcaption>
       </figure>
       <figure class="layer">
-        <video data-sync src="assets/site/layer_hands.mp4" muted loop playsinline preload="auto"></video>
-        <figcaption><span class="tag">Layer 1</span><h3>Hand tracking</h3><p>21 keypoints per hand on every frame, left and right labelled.</p><div class="m">MediaPipe Hand Landmarker</div></figcaption>
+        <video data-src="assets/site/card_hands.mp4" poster="assets/site/card_hands.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span class="tag">Layer 1 · folding clothes</span><h3>Hand tracking</h3><p>21 keypoints per hand on every frame, left and right labelled.</p><div class="m">MediaPipe Hand Landmarker</div></figcaption>
       </figure>
       <figure class="layer">
-        <video data-sync src="assets/site/layer_masks.mp4" muted loop playsinline preload="auto"></video>
-        <figcaption><span class="tag">Layer 2</span><h3>Segmentation</h3><p>Pixel masks for each hand and the object region it is working in.</p><div class="m">SAM 2.1 Hiera-Tiny</div></figcaption>
+        <video data-src="assets/site/card_masks.mp4" poster="assets/site/card_masks.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span class="tag">Layer 2 · arranging shoes</span><h3>Segmentation</h3><p>Pixel masks that follow each hand and arm through the task.</p><div class="m">Segment Anything (SAM)</div></figcaption>
       </figure>
       <figure class="layer">
-        <video data-sync src="assets/site/layer_depth.mp4" muted loop playsinline preload="auto"></video>
-        <figcaption><span class="tag">Layer 3</span><h3>Metric depth</h3><p>Distance in millimetres for every pixel. Brighter is closer to the camera.</p><div class="m">Depth Anything V2 Metric</div></figcaption>
+        <video data-src="assets/site/card_depth.mp4" poster="assets/site/card_depth.jpg" muted loop playsinline preload="none"></video>
+        <figcaption><span class="tag">Layer 3 · washing a cup</span><h3>Metric depth</h3><p>Distance in millimetres for every pixel. Brighter is closer to the camera.</p><div class="m">Depth Anything V2 Metric</div></figcaption>
       </figure>
       <figure class="layer">
         <video data-src="assets/videos/web/chopping_onion_tracked.mp4" muted loop playsinline preload="none"></video>
-        <figcaption><span class="tag">Layer 4</span><h3>Arm tracking</h3><p>Shoulder, elbow and wrist joints, smoothed over time through fast motion.</p><div class="m">YOLOv8n-pose</div></figcaption>
+        <figcaption><span class="tag">Layer 4 · chopping an onion</span><h3>Arm tracking</h3><p>Shoulder, elbow and wrist joints, smoothed over time through fast motion.</p><div class="m">YOLOv8n-pose</div></figcaption>
       </figure>
       <figure class="layer">
         <video data-src="assets/videos/web/washing_clothes_subtitled.mp4" muted loop playsinline preload="none"></video>
-        <figcaption><span class="tag">Layer 5</span><h3>Narration</h3><p>The wearer describes each action aloud; speech is transcribed and time-aligned.</p><div class="m">Whisper</div></figcaption>
+        <figcaption><span class="tag">Layer 5 · loading the washer</span><h3>Narration</h3><p>The wearer describes each action aloud; speech is transcribed and time-aligned.</p><div class="m">Whisper</div></figcaption>
       </figure>
     </div>
-    <p class="layers-note">Layers 0 to 3 show the same 18 seconds of “washing a cup”, playing in sync. Arm tracking is shown on “chopping an onion” and narration on “loading the washer”.</p>
 
     <div class="figures">
       <div><div class="n">37.5<small>K</small></div><div class="l">frames of first-person household video, recorded in 4K at 30 fps</div></div>
@@ -438,7 +437,7 @@
         <div class="num">03 — Download</div>
         <div>
           <h2>Start with the sample. Ask for the rest.</h2>
-          <p class="intro">The sample pack is the “washing a cup” excerpt from the top of this page with its layers included, so you can check the formats against your own loader before requesting more.</p>
+          <p class="intro">The sample pack is an 18-second excerpt of “washing a cup” with video, hand pose, masks and depth, so you can check the formats against your own loader before requesting more.</p>
         </div>
       </div>
       <div class="body">
@@ -630,22 +629,6 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
 </footer>
 
 <script>
-  // ── Synced layer cards: start together, correct drift on each loop ──
-  const synced = [...document.querySelectorAll("video[data-sync]")];
-  const lead = synced[0];
-  let started = false;
-  function startSynced() {
-    if (started || synced.some(v => v.readyState < 2)) return;
-    started = true;
-    synced.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
-  }
-  synced.forEach(v => v.addEventListener("loadeddata", startSynced));
-  startSynced();
-  setTimeout(() => { if (!started) { started = true; synced.forEach(v => v.play().catch(() => {})); } }, 4000);
-  lead.addEventListener("timeupdate", () => {
-    for (const v of synced) if (v !== lead && Math.abs(v.currentTime - lead.currentTime) > 0.2) v.currentTime = lead.currentTime;
-  });
-
   // ── Clip wall ──
   const CLIPS = [
     ["washing_cup", "washing a cup"], ["cutting_banana", "cutting a banana"],
