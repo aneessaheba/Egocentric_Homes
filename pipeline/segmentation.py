@@ -241,7 +241,12 @@ def restamp_masks(raw_masks: list, masks_dir: Path, frame_id: int) -> dict:
 
 # ── Main pipeline ─────────────────────────────────────────────────────────────
 
-def process_video(video_path_str: str, output_video: bool = False):
+def process_video(video_path_str: str, output_video: bool = False, save_frames: bool = True):
+    """Segment hands and active objects through a video.
+
+    save_frames=False skips the per-frame 4K preview PNGs (about 9 MB each),
+    which are debug output only. The dataset outputs are written either way.
+    """
     video_path = Path(video_path_str)
     if not video_path.exists():
         print(f"[ERROR] Video not found: {video_path}")
@@ -286,7 +291,8 @@ def process_video(video_path_str: str, output_video: bool = False):
 
     # ── Create output folders ──────────────────────────────────
     segmented_dir = SEGMENTED_ROOT / clip_name
-    segmented_dir.mkdir(parents=True, exist_ok=True)
+    if save_frames:
+        segmented_dir.mkdir(parents=True, exist_ok=True)
     masks_dir = MASKS_ROOT / clip_name
     masks_dir.mkdir(parents=True, exist_ok=True)
 
@@ -319,7 +325,8 @@ def process_video(video_path_str: str, output_video: bool = False):
             annotated = prev_annotated if prev_annotated is not None else frame
             seg_entry = restamp_masks(prev_raw_masks, masks_dir, frame_id)
 
-        cv2.imwrite(str(segmented_dir / f"frame_{str(frame_id).zfill(6)}.png"), annotated)
+        if save_frames:
+            cv2.imwrite(str(segmented_dir / f"frame_{str(frame_id).zfill(6)}.png"), annotated)
 
         if frame_id in frame_lookup:
             frame_lookup[frame_id]["segmentation"] = seg_entry

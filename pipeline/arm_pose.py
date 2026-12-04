@@ -395,7 +395,12 @@ def process_frames_folder(frames_dir: str, fps: float = 29.97):
 
 # ── Video file mode ───────────────────────────────────────────────────────────
 
-def process_video(video_path: str, output_video: bool = False):
+def process_video(video_path: str, output_video: bool = False, save_frames: bool = True):
+    """Track arms through a video.
+
+    save_frames=False skips the per-frame 4K preview PNGs (about 9 MB each),
+    which are debug output only. The dataset outputs are written either way.
+    """
     video_path = Path(video_path)
     if not video_path.exists():
         print(f"[ERROR] Not found: {video_path}")
@@ -414,7 +419,8 @@ def process_video(video_path: str, output_video: bool = False):
     print(f"{'=' * 60}\n")
 
     annotated_dir = ANNOTATED_ROOT / clip_name
-    annotated_dir.mkdir(parents=True, exist_ok=True)
+    if save_frames:
+        annotated_dir.mkdir(parents=True, exist_ok=True)
     ARM_POSE_ROOT.mkdir(parents=True, exist_ok=True)
 
     mp_detector = hand_pose.load_detector()
@@ -430,7 +436,8 @@ def process_video(video_path: str, output_video: bool = False):
         if not ret:
             break
         annotated, wrist_data, fdata = process_frame(mp_detector, yolo_model, smoother, frame, width, height)
-        cv2.imwrite(str(annotated_dir / f"frame_{str(frame_id).zfill(6)}.png"), annotated)
+        if save_frames:
+            cv2.imwrite(str(annotated_dir / f"frame_{str(frame_id).zfill(6)}.png"), annotated)
         all_frames.append({"frame_id": frame_id, "timestamp_sec": round(frame_id / fps, 4), **fdata})
         if frame_id % 100 == 0:
             print(f"  Frame {frame_id:>6} / {total_frames}  ({frame_id/total_frames*100:5.1f}%)  |  {time.time()-start_time:.1f}s")

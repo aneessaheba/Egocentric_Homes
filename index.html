@@ -332,10 +332,10 @@
     </div>
 
     <div class="figures">
-      <div><div class="n">37.5<small>K</small></div><div class="l">frames of first-person household video, recorded in 4K at 30 fps</div></div>
+      <div><div class="n">34.6<small>K</small></div><div class="l">frames of first-person household video, recorded in 4K at 30 fps</div></div>
       <div><div class="n">269<small>K</small></div><div class="l">hand keypoints tracked, 21 per hand, left and right</div></div>
       <div><div class="n">7,298</div><div class="l">hand and object masks, alongside 2,281 metric depth maps</div></div>
-      <div><div class="n">18</div><div class="l">household activities across 21 clips, from washing up to laundry</div></div>
+      <div><div class="n">17</div><div class="l">household activities across 19 clips, from washing up to laundry</div></div>
     </div>
   </div>
 
@@ -346,7 +346,7 @@
         <div class="num">01 — The data</div>
         <div>
           <h2>Ordinary chores, seen from where the hands are.</h2>
-          <p class="intro">Each clip is one continuous task filmed from a head-mounted action camera, the viewpoint a home robot would have of its own hands. <strong>21 clips and 37,500 4K frames across 18 activities</strong>, with more being recorded.</p>
+          <p class="intro">Each clip is one continuous task filmed from a head-mounted action camera, the viewpoint a home robot would have of its own hands. <strong>19 clips and 34,650 4K frames across 17 activities</strong>, with more being recorded.</p>
         </div>
       </div>
       <div class="body">
@@ -399,7 +399,7 @@
             <table>
               <thead><tr><th>Layer</th><th>Format</th><th class="v">Volume</th></tr></thead>
               <tbody>
-                <tr><td>Raw video</td><td><span>4K MP4, 30 fps</span></td><td class="v">37,510 frames</td></tr>
+                <tr><td>Raw video</td><td><span>4K MP4, 30 fps</span></td><td class="v">34,650 frames</td></tr>
                 <tr><td>Hand pose</td><td><span>21 keypoints per hand</span></td><td class="v">269,451 keypoints</td></tr>
                 <tr><td>Hand detections</td><td><span>Left and right</span></td><td class="v">12,831 hands</td></tr>
                 <tr><td>Arm pose</td><td><span>Shoulder, elbow, wrist</span></td><td class="v">6,470 frames</td></tr>
@@ -459,7 +459,7 @@
           <div>
             <span class="tag b">On request</span>
             <h3>Full dataset and commercial use</h3>
-            <p>All 21 clips in 4K with their annotation layers, or a licence to use the data in a commercial product. Tell us what you are building and which activities you need.</p>
+            <p>All 19 clips in 4K with their annotation layers, or a licence to use the data in a commercial product. Tell us what you are building and which activities you need.</p>
             <a class="btn" href="mailto:aneessaheba04@gmail.com?subject=Egocentric%20Homes%20dataset%20request">Request access</a>
             <p class="lic">Want a task that is not here yet? New activities are recorded on request and run through the same pipeline.</p>
           </div>
@@ -588,7 +588,7 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
       <div class="body">
         <div class="limits reveal">
           <div><h3>More homes, more tasks</h3><p>New activities and new kitchens, recorded on request and released with the same layers.</p></div>
-          <div><h3>Every clip, every layer</h3><p>Depth and segmentation across all 21 clips, so every activity has a retargetable trajectory.</p></div>
+          <div><h3>Every clip, every layer</h3><p>Depth and segmentation across all 19 clips, so every activity has a retargetable trajectory.</p></div>
           <div><h3>True-scale retargeting</h3><p>Camera pose from visual odometry, so hand trajectories transfer to the robot at their real size.</p></div>
           <div><h3>Policies trained on the human video</h3><p>Retargeted trajectories as demonstrations, so robots learn chores from people doing them.</p></div>
         </div>

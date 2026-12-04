@@ -404,8 +404,12 @@ def stitch_handpose_video(annotated_dir: Path, clip_name: str, fps: float, width
     print(f"  Saved → {out_path}")
 
 
-def process_video(video_path: str, output_video: bool = False):
-    """Read directly from video file and process every frame."""
+def process_video(video_path: str, output_video: bool = False, save_frames: bool = True):
+    """Read directly from video file and process every frame.
+
+    save_frames=False skips the per-frame 4K preview PNGs (about 9 MB each),
+    which are debug output only. The dataset outputs are written either way.
+    """
 
     video_path = Path(video_path)
     if not video_path.exists():
@@ -425,7 +429,8 @@ def process_video(video_path: str, output_video: bool = False):
     print(f"{'=' * 60}\n")
 
     annotated_dir = ANNOTATED_ROOT / clip_name
-    annotated_dir.mkdir(parents=True, exist_ok=True)
+    if save_frames:
+        annotated_dir.mkdir(parents=True, exist_ok=True)
     HAND_POSE_ROOT.mkdir(parents=True, exist_ok=True)
 
     detector    = load_detector()
@@ -441,7 +446,8 @@ def process_video(video_path: str, output_video: bool = False):
             break
 
         annotated, wrist_data = process_frame(detector, frame, width, height)
-        cv2.imwrite(str(annotated_dir / f"frame_{str(frame_id).zfill(6)}.png"), annotated)
+        if save_frames:
+            cv2.imwrite(str(annotated_dir / f"frame_{str(frame_id).zfill(6)}.png"), annotated)
 
         if any(w["label"] == "left"  for w in wrist_data): left_count  += 1
         if any(w["label"] == "right" for w in wrist_data): right_count += 1
