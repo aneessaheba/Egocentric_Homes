@@ -131,7 +131,7 @@ Tracking error measures how closely the arm follows the retargeted path, not how
 
 Outputs go to `assets/processed/sim/`: the trajectory, a state/action rollout (`.npz`), a JSON report and a side-by-side video.
 
-**Limitations.** The clips have no camera pose, so the camera is treated as static and head motion leaks into the trajectory. Camera field of view and pitch are guesses. Monocular depth has no reliable absolute scale, so motion is shrunk to fit the arm's workspace (0.13x to 0.30x depending on the clip): the robot reproduces the shape of the hand motion, not its true size. Only position and gripper opening are retargeted, not hand orientation, and the robot does not manipulate the objects in the video.
+**Limitations.** The clips have no camera pose, so the camera is treated as static and head motion leaks into the trajectory. Camera field of view and pitch are guesses. Monocular depth has no reliable absolute scale, so motion is shrunk to fit the arm's workspace (0.12x to 0.34x depending on the clip): the robot reproduces the shape of the hand motion, not its true size. Only position and gripper opening are retargeted, not hand orientation, and the robot does not manipulate the objects in the video.
 
 ### Household tasks and a language-conditioned policy
 
