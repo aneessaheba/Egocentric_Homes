@@ -139,6 +139,9 @@ def train(epochs: int, seed: int):
     d = np.load(DEMOS)
     obs, act, lang = (torch.tensor(d[k]) for k in ("obs", "act", "lang"))
     mean, std = obs.mean(0), obs.std(0) + 1e-6
+    # An input that never varies in the data carries no information; ignore it
+    # rather than divide by ~0 and blow up on the first small deviation.
+    std = torch.where(std < 1e-4, torch.full_like(std, 1e6), std)
     policy = Policy(obs.shape[1], lang.shape[1], act.shape[1])
     opt = torch.optim.AdamW(policy.parameters(), lr=1e-3, weight_decay=1e-4)
     steps = epochs * (len(obs) // 256)
