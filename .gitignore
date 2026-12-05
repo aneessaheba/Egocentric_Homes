@@ -53,3 +53,4 @@ ego_dataset/
 # ── Batch run logs and older-schema backups ──
 logs/
 assets/processed/hand_pose_old_schema/
+release/

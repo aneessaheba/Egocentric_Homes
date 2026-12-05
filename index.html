@@ -288,6 +288,7 @@
       <a href="#pipeline">Pipeline</a>
       <a href="#baselines">Baselines</a>
       <a href="#cite">Cite</a>
+      <a class="gh" href="https://huggingface.co/datasets/aneessaheba/egocentric-homes">Hugging Face ↗</a>
       <a class="gh" href="https://github.com/aneessaheba/Egocentric_Homes">GitHub ↗</a>
     </nav>
   </div>
@@ -299,7 +300,7 @@
     <h1>Household tasks, <span class="h">first person</span>, annotated for <span class="r">robots</span>.</h1>
     <p class="lede">Egocentric Homes is a dataset of everyday chores filmed from a head-mounted camera in 4K, with <strong>hand pose, arm pose, segmentation, metric depth and spoken narration</strong> on the frames. The pipeline that produces every layer is open source, and the data already drives a simulated robot arm.</p>
     <div class="cta">
-      <a class="btn solid" href="#download">Download the sample pack</a>
+      <a class="btn solid" href="https://huggingface.co/datasets/aneessaheba/egocentric-homes">Get the dataset on Hugging Face ↗</a>
       <a class="btn" href="#explore">Explore the data</a>
       <a class="btn" href="https://github.com/aneessaheba/Egocentric_Homes">Pipeline on GitHub ↗</a>
     </div>
@@ -333,8 +334,8 @@
 
     <div class="figures">
       <div><div class="n">34.6<small>K</small></div><div class="l">frames of first-person household video, recorded in 4K at 30 fps</div></div>
-      <div><div class="n">269<small>K</small></div><div class="l">hand keypoints tracked, 21 per hand, left and right</div></div>
-      <div><div class="n">7,298</div><div class="l">hand and object masks, alongside 2,281 metric depth maps</div></div>
+      <div><div class="n">976<small>K</small></div><div class="l">hand keypoints tracked, 21 per hand, left and right</div></div>
+      <div><div class="n">93<small>K</small></div><div class="l">hand and object masks, alongside 34,650 metric depth maps</div></div>
       <div><div class="n">17</div><div class="l">household activities across 19 clips, from washing up to laundry</div></div>
     </div>
   </div>
@@ -400,11 +401,11 @@
               <thead><tr><th>Layer</th><th>Format</th><th class="v">Volume</th></tr></thead>
               <tbody>
                 <tr><td>Raw video</td><td><span>4K MP4, 30 fps</span></td><td class="v">34,650 frames</td></tr>
-                <tr><td>Hand pose</td><td><span>21 keypoints per hand</span></td><td class="v">269,451 keypoints</td></tr>
-                <tr><td>Hand detections</td><td><span>Left and right</span></td><td class="v">12,831 hands</td></tr>
-                <tr><td>Arm pose</td><td><span>Shoulder, elbow, wrist</span></td><td class="v">6,470 frames</td></tr>
-                <tr><td>Segmentation</td><td><span>Binary PNG</span></td><td class="v">7,298 masks</td></tr>
-                <tr><td>Metric depth</td><td><span>16-bit PNG, mm</span></td><td class="v">2,281 maps</td></tr>
+                <tr><td>Hand pose</td><td><span>21 keypoints per hand</span></td><td class="v">975,639 keypoints</td></tr>
+                <tr><td>Hand detections</td><td><span>Left and right</span></td><td class="v">46,459 hands</td></tr>
+                <tr><td>Arm pose</td><td><span>Shoulder, elbow, wrist</span></td><td class="v">27,632 frames</td></tr>
+                <tr><td>Segmentation</td><td><span>Binary PNG</span></td><td class="v">92,973 masks</td></tr>
+                <tr><td>Metric depth</td><td><span>16-bit PNG, mm</span></td><td class="v">34,650 maps</td></tr>
                 <tr><td>Narration</td><td><span>JSON and SRT</span></td><td class="v">3 clips</td></tr>
               </tbody>
             </table>
@@ -436,8 +437,8 @@
       <div class="head reveal">
         <div class="num">03 — Download</div>
         <div>
-          <h2>Start with the sample. Ask for the rest.</h2>
-          <p class="intro">The sample pack is an 18-second excerpt of “washing a cup” with video, hand pose, masks and depth, so you can check the formats against your own loader before requesting more.</p>
+          <h2>Start with the sample. Get the rest on Hugging Face.</h2>
+          <p class="intro">The sample pack is an 18-second excerpt of “washing a cup” with video, hand pose, masks and depth, so you can check the formats against your own loader. The full dataset, every clip with every layer, is on Hugging Face.</p>
         </div>
       </div>
       <div class="body">
@@ -457,11 +458,18 @@
             <p class="lic">Data: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, free for research with attribution.</p>
           </div>
           <div>
-            <span class="tag b">On request</span>
-            <h3>Full dataset and commercial use</h3>
-            <p>All 19 clips in 4K with their annotation layers, or a licence to use the data in a commercial product. Tell us what you are building and which activities you need.</p>
-            <a class="btn" href="mailto:aneessaheba04@gmail.com?subject=Egocentric%20Homes%20dataset%20request">Request access</a>
-            <p class="lic">Want a task that is not here yet? New activities are recorded on request and run through the same pipeline.</p>
+            <span class="tag b">Full dataset</span>
+            <h3>All 19 clips on Hugging Face</h3>
+            <p>Every clip with every layer, plus the robot trajectory retargeted from each hand.</p>
+            <ul>
+              <li><span>Video, 1080p with audio</span><b>19 clips</b></li>
+              <li><span>Per-frame annotations</span><b>34,650 frames</b></li>
+              <li><span>Hand and object masks</span><b>92,973 PNGs</b></li>
+              <li><span>Metric depth maps</span><b>34,650 PNGs</b></li>
+              <li><span>Retargeted robot trajectories</span><b>38 hand tracks</b></li>
+            </ul>
+            <a class="btn" href="https://huggingface.co/datasets/aneessaheba/egocentric-homes">Open on Hugging Face ↗</a>
+            <p class="lic">Free for research under CC BY-NC 4.0. For commercial use or a task that is not here yet, <a href="mailto:aneessaheba04@gmail.com?subject=Egocentric%20Homes%20dataset%20request">get in touch</a>.</p>
           </div>
         </div>
       </div>
@@ -505,7 +513,7 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
         <div class="num">05 — Baselines</div>
         <div>
           <h2>What the data can already do for a robot.</h2>
-          <p class="intro">Three results ship with the repository, all in <strong>MuJoCo</strong> with a Franka Panda arm: replaying a human hand trajectory on the robot, a policy that carries out household instructions, and a run on the public LIBERO benchmark.</p>
+          <p class="intro">Five results ship with the repository, all in <strong>MuJoCo</strong> with a Franka Panda arm: replaying human hand trajectories on the robot, a policy that carries out household instructions, policies trained from the human video itself, interactive learning with DAgger, and a run on the public LIBERO benchmark.</p>
         </div>
       </div>
       <div class="body">
@@ -525,9 +533,10 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
           </ol>
           <table>
             <tbody>
-              <tr><td>Mean end-effector error</td><td class="v">6.6 mm</td></tr>
-              <tr><td>95th percentile error</td><td class="v">18.2 mm</td></tr>
-              <tr><td>Steps within 10 mm of target</td><td class="v">83.4%</td></tr>
+              <tr><td>Clips retargeted and replayed</td><td class="v">19 of 19</td></tr>
+              <tr><td>Mean end-effector error, across clips</td><td class="v">5.4 ± 2.9 mm</td></tr>
+              <tr><td>Best and worst clip</td><td class="v">2.2 to 13.3 mm</td></tr>
+              <tr><td>Steps within 10 mm of target</td><td class="v">86.9%</td></tr>
               <tr><td>Time at a joint limit</td><td class="v">0%</td></tr>
             </tbody>
           </table>
@@ -569,6 +578,59 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
               </tbody>
             </table>
             <p class="callout"><b>It follows the words.</b> Same scenes, same goal: change only the instruction and success collapses, because the policy goes for the cup it was told about.</p>
+          </div>
+        </div>
+
+        <h3 class="sub reveal" style="margin-top:72px">Policies trained from the human video</h3>
+        <div class="split reveal">
+          <div>
+            <p class="intro" style="margin-top:0">Here the robot's training data comes from the dataset itself. Grasp events, where a tracked hand closes, carries and opens, are cut from the retargeted trajectories and <strong>re-anchored in the simulator</strong>: the point where the hand closed lands on the cup, the point where it opened lands on the plate.</p>
+            <ol class="steps" style="margin-top:22px">
+              <li><div><b>39 grasp events</b> found in the hand tracks of 15 clips, from washing up to folding laundry.</div></li>
+              <li><div><b>31 transfer to the robot</b> as a pick and 13 as a place; path shape, speed and grasp timing stay human.</div></li>
+              <li><div><b>No scripted expert.</b> The language-conditioned policy is trained only on replays that succeed.</div></li>
+            </ol>
+            <div class="metrics" style="grid-template-columns:1fr 1fr;margin-top:26px">
+              <div><div class="n">72.5<small>%</small></div><div class="l">Pick and place success, held-out phrasings</div></div>
+              <div><div class="n">0<small>%</small></div><div class="l">When the instruction names the wrong cup</div></div>
+            </div>
+          </div>
+          <div>
+            <table>
+              <thead><tr><th>Human grasp events used</th><th class="v">Pick</th><th class="v">&nbsp;&nbsp;Place</th><th class="v">&nbsp;&nbsp;Mean</th></tr></thead>
+              <tbody>
+                <tr><td>1 event</td><td class="v">89%</td><td class="v">56%</td><td class="v">72.5%</td></tr>
+                <tr><td>4 events</td><td class="v">64%</td><td class="v">58%</td><td class="v">61.0%</td></tr>
+                <tr><td>All usable events</td><td class="v">74%</td><td class="v">28%</td><td class="v">51.0%</td></tr>
+              </tbody>
+            </table>
+            <p class="lic">Held-out phrasings, 100 episodes per cell. Cup and plate positions come from the simulator.</p>
+            <p class="callout"><b>Variety is the open problem.</b> People grasp in many styles, and a single-step policy averages them. Sequence-predicting policies are the next step for using every event.</p>
+          </div>
+        </div>
+
+        <h3 class="sub reveal" style="margin-top:72px">Learning through interaction: DAgger</h3>
+        <div class="split reveal">
+          <div>
+            <p class="intro" style="margin-top:0">A cloned policy drifts into states its demonstrations never covered. <strong>DAgger</strong> closes that loop: the policy acts in the simulator, an expert labels every state it actually reached, and the policy is retrained on the growing dataset.</p>
+            <ol class="steps" style="margin-top:22px">
+              <li><div><b>Round 0.</b> 30 clean demonstrations across pick, place and pour: 5% success.</div></li>
+              <li><div><b>Eight rounds.</b> 90 policy rollouts per round, with the expert taking over less each time.</div></li>
+              <li><div><b>Controlled.</b> Compared with plain cloning on the same number of episodes, and with noise injected at collection time.</div></li>
+            </ol>
+          </div>
+          <div>
+            <table>
+              <thead><tr><th>Method</th><th class="v">Episodes</th><th class="v">&nbsp;&nbsp;Mean success</th></tr></thead>
+              <tbody>
+                <tr><td>Behaviour cloning, starting set</td><td class="v">30</td><td class="v">5.3%</td></tr>
+                <tr><td>DAgger, 8 rounds</td><td class="v">750</td><td class="v">71.3%</td></tr>
+                <tr><td>Behaviour cloning, more demonstrations</td><td class="v">750</td><td class="v">74.7%</td></tr>
+                <tr><td>Behaviour cloning, noise-injected collection</td><td class="v">600</td><td class="v">94.7%</td></tr>
+              </tbody>
+            </table>
+            <p class="lic">Pick, place and pour; 50 episodes per task for the first three rows, 100 for the last.</p>
+            <p class="callout"><b>Three answers to one problem.</b> Interaction lifts the policy from 5% to 71%, level with collecting more demonstrations; injecting noise while collecting covers recoveries most efficiently here.</p>
           </div>
         </div>
 
@@ -623,9 +685,9 @@ python pipeline/run_pipeline.py        <span class="c"># all six stages, one com
       <div class="body">
         <div class="limits reveal">
           <div><h3>More homes, more tasks</h3><p>New activities and new kitchens, recorded on request and released with the same layers.</p></div>
-          <div><h3>Every clip, every layer</h3><p>Depth and segmentation across all 19 clips, so every activity has a retargetable trajectory.</p></div>
+          <div><h3>Wrist orientation</h3><p>Retargeting how the hand turns as well as where it goes, so pouring and scrubbing transfer too.</p></div>
           <div><h3>True-scale retargeting</h3><p>Camera pose from visual odometry, so hand trajectories transfer to the robot at their real size.</p></div>
-          <div><h3>Policies trained on the human video</h3><p>Retargeted trajectories as demonstrations, so robots learn chores from people doing them.</p></div>
+          <div><h3>Policies that scale with human data</h3><p>Sequence-predicting policies that gain from every grasp style people show, instead of averaging them.</p></div>
         </div>
       </div>
     </div>

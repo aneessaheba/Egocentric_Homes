@@ -15,7 +15,9 @@ First-person video of everyday household tasks, annotated with hand pose, arm po
 
 ## Dataset
 
-Egocentric RGB footage of household activities from a head-mounted action camera. The collection is small and still growing.
+Egocentric RGB footage of household activities from a head-mounted action camera, with every clip run through every annotation stage.
+
+**Full dataset on Hugging Face:** [aneessaheba/egocentric-homes](https://huggingface.co/datasets/aneessaheba/egocentric-homes) (video, per-frame annotations, masks, depth and retargeted robot trajectories).
 
 | Metric | Value |
 |---|---|
@@ -24,10 +26,15 @@ Egocentric RGB footage of household activities from a head-mounted action camera
 | Frames | 34,650 |
 | Resolution | 4K, 30 fps |
 | Activities | 17 |
+| Hand keypoints | 975,639 |
+| Hand detections | 46,459 |
+| Segmentation masks | 92,973 |
+| Metric depth maps | 34,650 |
+| Retargeted hand tracks | 38 |
 
-Annotation coverage so far: hand pose on 6 clips, arm pose on 3, narration on 3, segmentation and metric depth on 1 (`WashingCup`, the only clip run through every stage).
+The release is built by `pipeline/build_release.py`, which also computes the counts above from the annotation files.
 
-**Sample pack:** one fully annotated 18-second excerpt (video, hand pose, masks, depth) is available from the [v0.1-sample release](https://github.com/aneessaheba/Egocentric_Homes/releases/tag/v0.1-sample). For the full dataset or commercial use, get in touch at the address above.
+**Sample pack:** one fully annotated 18-second excerpt (video, hand pose, masks, depth) is available from the [v0.1-sample release](https://github.com/aneessaheba/Egocentric_Homes/releases/tag/v0.1-sample). For commercial use, get in touch at the address above.
 
 Example activities: washing a cup, cutting a banana, folding clothes, making tea, mopping, sweeping, arranging shoes, pouring water, and more.
 
@@ -111,18 +118,20 @@ python sim/retarget.py WashingCup --hand right --pitch 70
 python sim/replay.py   WashingCup --hand right --video
 ```
 
-Result on `WashingCup` (76 s, right hand, 100 Hz control):
+`python sim/retarget_all.py` runs both steps on every annotated clip with one set of assumptions (camera pitch 60°). Across all 19 clips (19.3 minutes, 100 Hz control):
 
 | Metric | Value |
 |---|---|
-| Mean end-effector tracking error | 6.6 mm |
-| 95th percentile error | 18.2 mm |
-| Steps within 10 mm of target | 83.4% |
-| Frames with usable hand + depth | 81.6% |
+| Mean end-effector tracking error, across clips | 5.36 ± 2.86 mm |
+| Best and worst clip | 2.2 mm to 13.3 mm |
+| Steps within 10 mm of target (mean) | 86.9% |
+| Time at a joint limit | 0% |
+
+Tracking error measures how closely the arm follows the retargeted path, not how faithful that path is to the real hand motion; there is no ground truth for the latter.
 
 Outputs go to `assets/processed/sim/`: the trajectory, a state/action rollout (`.npz`), a JSON report and a side-by-side video.
 
-**Limitations.** The clips have no camera pose, so the camera is treated as static and head motion leaks into the trajectory. Camera field of view and pitch are guesses. Monocular depth has no reliable absolute scale, so motion is shrunk to fit the arm's workspace (about 0.23x on this clip): the robot reproduces the shape of the hand motion, not its true size. Only position and gripper opening are retargeted, not hand orientation, and the robot does not manipulate the objects in the video.
+**Limitations.** The clips have no camera pose, so the camera is treated as static and head motion leaks into the trajectory. Camera field of view and pitch are guesses. Monocular depth has no reliable absolute scale, so motion is shrunk to fit the arm's workspace (0.13x to 0.30x depending on the clip): the robot reproduces the shape of the hand motion, not its true size. Only position and gripper opening are retargeted, not hand orientation, and the robot does not manipulate the objects in the video.
 
 ### Household tasks and a language-conditioned policy
 
@@ -153,6 +162,43 @@ Success rate over 100 episodes per task:
 
 The scripted expert itself succeeds on 100%, 100% and 95% of pick, place and pour. The policy reads object positions from the simulator, not images, and it learns from the scripted expert, not from the human video.
 
+
+### Policies trained from the human video
+
+`sim/human_demos.py` trains the same language-conditioned policy on demonstrations derived from the dataset instead of from the scripted expert. Grasp events (the tracked hand closes, holds and lifts, then opens) are cut from the retargeted trajectories and re-anchored in the simulator: the point where the hand closed lands on the cup, the point where it opened lands on the plate. Path shape, speed profile and grasp timing stay human; object positions, the gripper's approach axis and the success filter come from the simulator. Pour is not covered because wrist rotation is not retargeted.
+
+39 grasp events were found in 15 clips; 31 replay successfully as a pick and 13 as a place. Closed-loop success on held-out phrasings, 100 episodes per cell:
+
+| Human grasp events used | Pick | Place | Mean |
+|---|---|---|---|
+| 1 | 89% | 56% | 72.5% |
+| 4 | 64% | 58% | 61.0% |
+| All usable (31 pick, 13 place) | 74% | 28% | 51.0% |
+
+Naming the wrong cup colour gives 0% in every row. More events lower success: different grasp styles give different actions for the same state, and a single-step MSE policy averages them.
+
+```bash
+python sim/human_demos.py segments
+python sim/human_demos.py replay --trials 10
+python sim/human_demos.py scaling --counts 1 4 0
+```
+
+### Interactive learning: DAgger
+
+`sim/dagger.py` starts from 30 clean demonstrations, then for 8 rounds runs the current policy, labels every visited state with a state-based expert, aggregates and retrains. The expert's action is executed with probability 0.5^k in round k. Mean success over pick, place and pour:
+
+| Method | Episodes | Mean success |
+|---|---|---|
+| Behaviour cloning, starting set | 30 | 5.3% |
+| DAgger, 8 rounds | 750 | 71.3% |
+| Behaviour cloning, more expert demonstrations | 750 | 74.7% |
+| Behaviour cloning, noise-injected collection (`sim/bc.py`) | 600 | 94.7% |
+
+50 episodes per task for the first three rows, 100 for the last. DAgger is level with plain cloning on the same number of episodes; injecting noise at collection time is the most effective of the three here.
+
+```bash
+python sim/dagger.py --rounds 8 --beta 0.5
+```
 
 ### LIBERO-Spatial benchmark
 
