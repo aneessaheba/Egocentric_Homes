@@ -322,6 +322,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="release/egocentric-homes")
     ap.add_argument("--only", nargs="*", help="Source clip names to include")
-    ap.add_argument("--author", default="Saheba, Anees")
+    ap.add_argument("--author", default="Guddi, Anees Saheba")
     ap.add_argument("--workers", type=int, default=4)
     main(ap.parse_args())

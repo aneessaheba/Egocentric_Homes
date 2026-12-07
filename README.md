@@ -306,7 +306,7 @@ Code is released under the [MIT licence](LICENSE). Data (clips, annotations, sam
 ```bibtex
 @misc{egocentrichomes2026,
   title        = {Egocentric Homes: First-Person Household Activity Data with an Open Annotation Pipeline},
-  author       = {Saheba, Anees},
+  author       = {Guddi, Anees Saheba},
   year         = {2026},
   howpublished = {\url{https://github.com/aneessaheba/Egocentric_Homes}}
 }
